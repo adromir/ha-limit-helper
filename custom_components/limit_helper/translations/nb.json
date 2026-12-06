@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Opprett grensehjelper",
+        "description": "Kategoriser hvilken som helst numerisk sensor i kvalitative grensesoner, evaluer enkle eller doble grenser (innenfor/utenfor rekkevidde), med dynamiske enhetsterskler, hold tidsutsving og hysterese for å eliminere jitter.",
+        "data": {
+          "name": "Navn",
+          "source_entity": "Numerisk målenhet",
+          "preset": "Forhåndsinnstilt konfigurasjon",
+          "mode": "Driftsmodus/atferd",
+          "thresholds": "Terskelverdier (kommaseparerte tall eller enhets-ID-er)",
+          "labels": "Delstats-/soneetiketter (kommaseparert)",
+          "hysteresis": "Hysterese / støybuffer",
+          "hold_time": "Holdetid / debounce (sekunder)",
+          "gradient_threshold": "Gradientvarslingsterskel (valgfritt)",
+          "icon": "Ikon (valgfritt)"
+        },
+        "data_description": {
+          "source_entity": "Velg en numerisk sensor (f.eks. temperatur, batteri, strøm, fuktighet, CO2) eller input_number-hjelper.",
+          "preset": "Velg en hurtig forhåndsinnstilling (f.eks. batteri, komforttemperatur, innvendig/utenfor rekkevidde) eller velg \"Egendefinert\".",
+          "mode": "Driftsatferd: 'Flerlagssoner', 'Innenfor område' (i grenser), 'Utenfor område' (den inverterte virkemåten: varsler utenfor grenser), 'Over grensen' eller 'Under grensen'.",
+          "thresholds": "Kommaseparerte tall eller enhets-ID-er (f.eks. «18, 24» eller «input_number.min_temp, 22.0, sensor.max_temp») for dynamiske grenser.",
+          "labels": "Navn på aktive tilstander eller soner atskilt med komma (f.eks. \"inne, utenfor\" eller \"lav, normal, høy, kritisk\").",
+          "hysteresis": "HVA ER HYSTERESE? Hysterese forhindrer rask av/på-flapping når en verdi svever rett på en grense. Eksempel: En grense på 20°C med 0,5°C hysterese slås PÅ ved 20,5°C og slås bare AV når den faller under 19,5°C, noe som sikrer en ren veksling uten flagring.",
+          "hold_time": "Minimum sekunder verdien må kontinuerlig forbli i den nye tilstanden før bytte (0 = øyeblikkelig). Filtrerer ut korte måletopper.",
+          "gradient_threshold": "Utløser et gradientvarsel når målingen stiger eller faller raskere enn X enheter per minutt (f.eks. plutselig temperatur eller strømstøt)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Vennligst oppgi et navn.",
+      "empty_source": "Velg en numerisk målenhet.",
+      "empty_thresholds": "Vennligst spesifiser minst én terskelverdi.",
+      "requires_two_thresholds": "Innenfor og utenfor rekkevidde-modus krever minst to terskler (nedre og øvre grense).",
+      "invalid_thresholds": "Terskler må være kommadelte tall eller gyldige enhets-ID-er (f.eks. 18, 24 eller input_number.limit).",
+      "empty_labels": "Vennligst spesifiser tilstands-/soneetiketter."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurer Limit Helper",
+        "description": "Juster målenhet, forhåndsinnstilling, modus, terskler, etiketter, hysterese, tilbakeholdstid eller ikon.",
+        "data": {
+          "source_entity": "Numerisk målenhet",
+          "preset": "Forhåndsinnstilt konfigurasjon",
+          "mode": "Driftsmodus/atferd",
+          "thresholds": "Terskelverdier (kommaseparerte tall eller enhets-ID-er)",
+          "labels": "Delstats-/soneetiketter (kommaseparert)",
+          "hysteresis": "Hysterese / støybuffer",
+          "hold_time": "Holdetid / debounce (sekunder)",
+          "gradient_threshold": "Gradientvarslingsterskel (valgfritt)",
+          "icon": "Ikon (valgfritt)"
+        },
+        "data_description": {
+          "mode": "Driftsatferd: 'Flerlagssoner', 'Innenfor rekkevidde', 'Utenfor område' (omvendt), 'Over grensen' eller 'Under grensen'.",
+          "thresholds": "Kommaseparerte tall eller enhets-ID-er (f.eks. «18, 24» eller «input_number.min_temp, 25.0»).",
+          "labels": "Navn for hver sone eller stat atskilt med komma.",
+          "hysteresis": "HVA ER HYSTERESE? Hysterese forhindrer rask av/på-flapping når en verdi svever rett på en grense. Eksempel: En grense på 20°C med 0,5°C hysterese slås PÅ ved 20,5°C og slås bare AV når den faller under 19,5°C.",
+          "hold_time": "Sekunder må en ny verdi forbli stabil før bytte (0 = øyeblikkelig).",
+          "gradient_threshold": "Terskel i enheter per minutt for å oppdage raske topper eller fall."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Velg en numerisk målenhet.",
+      "empty_thresholds": "Vennligst spesifiser minst én terskelverdi.",
+      "requires_two_thresholds": "Innenfor og utenfor rekkevidde-modus krever minst to terskler.",
+      "invalid_thresholds": "Terskler må være kommadelte tall eller gyldige enhets-ID-er.",
+      "empty_labels": "Vennligst spesifiser tilstands-/soneetiketter."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Egendefinert (definer terskler og etiketter nedenfor)",
+        "inside_range": "Innenfor rekkevidde (normalt mellom 18 og 24)",
+        "outside_range": "Utenfor rekkevidde (varsel utenfor 18 og 24 - invertert)",
+        "above_limit": "Over grensen (aktiv når >= 25)",
+        "below_limit": "Under grensen (aktiv når < 15)",
+        "battery": "Batteristatus (Kritisk <20, Lav <40, Middels <70, God >=70)",
+        "comfort_temp": "Komforttemperatur (kald <18, behagelig <24, varm >=24)",
+        "humidity": "Fuktighet (tørr <30, Optimal <60, fuktig >=60)",
+        "air_quality": "Luftkvalitet CO2 (God <800, Moderat <1200, Dårlig <1800, Kritisk >=1800)",
+        "power_standby": "Strømforbruk (standby <5, inaktiv <200, aktiv >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Flerlagssoner (N terskler ➔ N+1 soner)",
+        "inside_range": "Innenfor rekkevidde (aktiv mellom nedre og øvre grense)",
+        "outside_range": "Utenfor område (aktiv utenfor nedre og øvre grense - invertert)",
+        "above_limit": "Over grensen (aktiv når >= terskel)",
+        "below_limit": "Under grensen (aktiv når < terskel)"
+      }
+    }
+  }
+}

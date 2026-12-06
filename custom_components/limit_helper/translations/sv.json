@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Skapa Limit Helper",
+        "description": "Kategorisera vilken numerisk sensor som helst i kvalitativa gränszoner, utvärdera enkla eller dubbla gränser (inom/utanför intervall), med dynamiska enhetströsklar, håll tidsavstängning och hysteres för att eliminera jitter.",
+        "data": {
+          "name": "Namn",
+          "source_entity": "Numerisk målenhet",
+          "preset": "Förinställd konfiguration",
+          "mode": "Driftläge/beteende",
+          "thresholds": "Tröskelvärden (kommaseparerade nummer eller enhets-ID:n)",
+          "labels": "Status-/zonetiketter (kommaseparerade)",
+          "hysteresis": "Hysteres / Noise Buffer",
+          "hold_time": "Hålltid/avstuds (sekunder)",
+          "gradient_threshold": "Gradientvarningströskel (valfritt)",
+          "icon": "Ikon (valfritt)"
+        },
+        "data_description": {
+          "source_entity": "Välj en numerisk sensor (t.ex. temperatur, batteri, effekt, fuktighet, CO2) eller input_number-hjälp.",
+          "preset": "Välj en snabb förinställning (t.ex. Batteri, Komforttemperatur, Inside/Outside Range) eller välj \"Anpassad\".",
+          "mode": "Driftbeteende: 'Multi-Tier Zones', 'Inside Range' (inom gränserna), 'Outside Range' (det inverterade beteendet: varningar utanför gränserna), 'Over gränsen' eller 'Under gränsen'.",
+          "thresholds": "Kommaseparerade nummer eller enhets-ID:n (t.ex. '18, 24' eller 'input_number.min_temp, 22.0, sensor.max_temp') för dynamiska gränser.",
+          "labels": "Namn på aktiva tillstånd eller zoner separerade med kommatecken (t.ex. \"inuti, utanför\" eller \"låg, normal, hög, kritisk\").",
+          "hysteresis": "VAD ÄR HYSTERES? Hysteres förhindrar snabb på/av-flaggning när ett värde svävar precis på en gräns. Exempel: En gräns på 20°C med 0,5°C hysteres slås PÅ vid 20,5°C och slås endast AV en gång under 19,5°C, vilket säkerställer en ren omkoppling utan att fladdra.",
+          "hold_time": "Minsta sekunder måste värdet kontinuerligt förbli i det nya tillståndet innan växling (0 = instant). Filtrerar bort korta mätspetsar.",
+          "gradient_threshold": "Utlöser en gradientvarning när mätningen stiger eller faller snabbare än X enheter per minut (t.ex. plötslig temperatur eller strömhöjning)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Ange ett namn.",
+      "empty_source": "Välj en numerisk målenhet.",
+      "empty_thresholds": "Ange minst ett tröskelvärde.",
+      "requires_two_thresholds": "Inside och Outside Range-lägena kräver minst två trösklar (nedre och övre gräns).",
+      "invalid_thresholds": "Tröskelvärden måste vara kommaseparerade nummer eller giltiga enhets-ID:n (t.ex. 18, 24 eller input_number.limit).",
+      "empty_labels": "Vänligen ange tillstånd/zonetiketter."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurera Limit Helper",
+        "description": "Justera målenhet, förinställning, läge, trösklar, etiketter, hysteres, hålltid för avstudsning eller ikon.",
+        "data": {
+          "source_entity": "Numerisk målenhet",
+          "preset": "Förinställd konfiguration",
+          "mode": "Driftläge/beteende",
+          "thresholds": "Tröskelvärden (kommaseparerade nummer eller enhets-ID:n)",
+          "labels": "Status-/zonetiketter (kommaseparerade)",
+          "hysteresis": "Hysteres / Noise Buffer",
+          "hold_time": "Hålltid/avstuds (sekunder)",
+          "gradient_threshold": "Gradientvarningströskel (valfritt)",
+          "icon": "Ikon (valfritt)"
+        },
+        "data_description": {
+          "mode": "Driftbeteende: 'Multi-Tier Zones', 'Inside Range', 'Outside Range' (inverterad), 'Over Limit' eller 'Below Limit'.",
+          "thresholds": "Kommaseparerade nummer eller enhets-ID:n (t.ex. '18, 24' eller 'input_number.min_temp, 25.0').",
+          "labels": "Namn för varje zon eller stat separerade med kommatecken.",
+          "hysteresis": "VAD ÄR HYSTERES? Hysteres förhindrar snabb på/av-flaggning när ett värde svävar precis på en gräns. Exempel: En gräns på 20°C med 0,5°C hysteres slås PÅ vid 20,5°C och stängs endast AV när den faller under 19,5°C.",
+          "hold_time": "Sekunder måste ett nytt värde förbli stabilt innan växling (0 = ögonblicklig).",
+          "gradient_threshold": "Tröskel i enheter per minut för att upptäcka snabba toppar eller fall."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Välj en numerisk målenhet.",
+      "empty_thresholds": "Ange minst ett tröskelvärde.",
+      "requires_two_thresholds": "Inside- och Outside Range-lägena kräver minst två trösklar.",
+      "invalid_thresholds": "Tröskelvärden måste vara kommaseparerade nummer eller giltiga enhets-ID:n.",
+      "empty_labels": "Vänligen ange tillstånd/zonetiketter."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Anpassad (definiera trösklar och etiketter nedan)",
+        "inside_range": "Inre räckvidd (normalt mellan 18 och 24)",
+        "outside_range": "Utanför räckvidd (larm utanför 18 och 24 - inverterad)",
+        "above_limit": "Över gräns (aktiv när >= 25)",
+        "below_limit": "Under gränsen (aktiv när < 15)",
+        "battery": "Batteristatus (Kritisk <20, Låg <40, Medium <70, Bra >=70)",
+        "comfort_temp": "Komforttemperatur (Kall <18, Bekväm <24, Varm >=24)",
+        "humidity": "Luftfuktighet (Torr <30, Optimal <60, Fukt >=60)",
+        "air_quality": "Luftkvalitet CO2 (Bra <800, Måttlig <1200, Dålig <1800, Kritisk >=1800)",
+        "power_standby": "Strömförbrukning (standby <5, tomgång <200, aktiv >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Flerskiktszoner (N tröskelvärden ➔ N+1 zoner)",
+        "inside_range": "Inside Range (aktiv mellan nedre och övre gräns)",
+        "outside_range": "Utanför intervall (aktiv utanför nedre och övre gräns - inverterad)",
+        "above_limit": "Över gräns (aktiv när >= tröskel)",
+        "below_limit": "Under gräns (aktiv när < tröskelvärde)"
+      }
+    }
+  }
+}

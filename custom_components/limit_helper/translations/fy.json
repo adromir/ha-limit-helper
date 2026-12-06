@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Meitsje Limit Helper",
+        "description": "Kategorisearje elke numerike sensor yn kwalitative limytsônes, evaluearje inkele of dûbele grinzen (binnen / bûten berik), mei dynamyske entiteitsdrompels, hâld tiidsûntstekking, en hysteresis om jitter te eliminearjen.",
+        "data": {
+          "name": "Namme",
+          "source_entity": "Numerike doelentiteit",
+          "preset": "Foarynstelde konfiguraasje",
+          "mode": "Operating Mode / Gedrach",
+          "thresholds": "Drompelwearden (komma-skieden nûmers of entiteits-ID's)",
+          "labels": "Steat-/sône-labels (komma-skieden)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "hold_time": "Hâldtiid / debounce (sekonden)",
+          "gradient_threshold": "Gradient Alert Threshold (opsjoneel)",
+          "icon": "Ikoan (opsjoneel)"
+        },
+        "data_description": {
+          "source_entity": "Selektearje in numerike sensor (bgl. temperatuer, batterij, macht, vochtigheid, CO2) as input_number helper.",
+          "preset": "Selektearje in rappe foarinstelling (bgl. Batterij, Comfort Temp, Binnen / Bûtenberik) of kies 'Aanpast'.",
+          "mode": "Bedriuwsgedrach: 'Multi-Tier Zones', 'Inside Range' (yn grinzen), 'Outside Range' (it omkearde gedrach: warskôget bûten grinzen), 'Above Limit', of 'Below Limit'.",
+          "thresholds": "Komma-skieden nûmers of entiteits-ID's (bygelyks '18, 24' of 'input_number.min_temp, 22.0, sensor.max_temp') foar dynamyske grinzen.",
+          "labels": "Nammen foar aktive steaten of sônes skieden troch komma's (bgl. 'binnen, bûten' of 'leech, normaal, heech, kritysk').",
+          "hysteresis": "WAT IS HYSTERESIS? Hysteresis foarkomt flugge oan / út flapping as in wearde sweeft rjochts op in grins. Foarbyld: In limyt fan 20 ° C mei 0,5 ° C hysteresis skeakelt ON by 20,5 ° C en skeakelt mar OFF ien kear falle ûnder 19,5 ° C, garandearret skjinne switching sûnder fladderjen.",
+          "hold_time": "Minimum sekonden de wearde moat kontinu bliuwe yn 'e nije steat foar it wikseljen (0 = instant). Filtert koarte mjittingspikes.",
+          "gradient_threshold": "Triggert in gradientalarm as de mjitting rapper opkomt of falt as X ienheden per minút (bgl."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Jou in namme op.",
+      "empty_source": "Selektearje asjebleaft in numerike doel-entiteit.",
+      "empty_thresholds": "Spesifisearje asjebleaft op syn minst ien drompelwearde.",
+      "requires_two_thresholds": "Modi binnen en bûten berik fereaskje op syn minst twa drompels (legere en boppegrins).",
+      "invalid_thresholds": "Drompels moatte komma-skieden nûmers of jildige entiteit ID's wêze (bgl. 18, 24 of input_number.limit).",
+      "empty_labels": "Spesifisearje asjebleaft steat / sône labels."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Limit Helper ynstelle",
+        "description": "Oanpasse doelentiteit, preset, modus, drompels, labels, hysteresis, debounce hold tiid, of byldkaike.",
+        "data": {
+          "source_entity": "Numerike doelentiteit",
+          "preset": "Foarynstelde konfiguraasje",
+          "mode": "Operating Mode / Gedrach",
+          "thresholds": "Drompelwearden (komma-skieden nûmers of entiteits-ID's)",
+          "labels": "Steat-/sône-labels (komma-skieden)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "hold_time": "Hâldtiid / debounce (sekonden)",
+          "gradient_threshold": "Gradient Alert Threshold (opsjoneel)",
+          "icon": "Ikoan (opsjoneel)"
+        },
+        "data_description": {
+          "mode": "Bedriuwsgedrach: 'Multi-Tier Zones', 'Inside Range', 'Outside Range' (omkeard), 'Above Limit', of 'Below Limit'.",
+          "thresholds": "Komma-skieden nûmers of entiteits-ID's (bygelyks '18, 24' of 'input_number.min_temp, 25.0').",
+          "labels": "Nammen foar elke sône of steat skieden troch komma.",
+          "hysteresis": "WAT IS HYSTERESIS? Hysteresis foarkomt flugge oan / út flapping as in wearde sweeft rjochts op in grins. Foarbyld: In limyt fan 20 °C mei 0,5 °C hysteresis skeakelt ON by 20,5 °C en wurdt allinich OFF ien kear falt ûnder 19,5 °C.",
+          "hold_time": "Sekonden moat in nije wearde stabyl bliuwe foardat jo wikselje (0 = instant).",
+          "gradient_threshold": "Drompel yn ienheden per minút om rappe piken of drippen te detektearjen."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Selektearje asjebleaft in numerike doel-entiteit.",
+      "empty_thresholds": "Spesifisearje asjebleaft op syn minst ien drompelwearde.",
+      "requires_two_thresholds": "Modi binnen en bûten berik fereaskje op syn minst twa drompels.",
+      "invalid_thresholds": "Drompels moatte komma-skieden nûmers of jildige entiteits-ID's wêze.",
+      "empty_labels": "Spesifisearje asjebleaft steat / sône labels."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Oanpast (definiearje drompels en labels hjirûnder)",
+        "inside_range": "Binnen berik (normaal tusken 18 en 24)",
+        "outside_range": "Bûtenberik (Alert bûten 18 en 24 - omkeard)",
+        "above_limit": "Boppe limyt (aktyf as >= 25)",
+        "below_limit": "Under limyt (aktyf as <15)",
+        "battery": "Batterijstatus (kritysk <20, leech <40, Medium <70, Goed>=70)",
+        "comfort_temp": "Komforttemperatuer (Kâld <18, Komfortabel <24, Hyt >=24)",
+        "humidity": "Feuchte (droech <30, Optimaal <60, Feuchte >=60)",
+        "air_quality": "Luchtkwaliteit CO2 (Goed <800, Matich <1200, Min <1800, Kritysk >=1800)",
+        "power_standby": "Stromferbrûk (Standby <5, Idle <200, Aktyf >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Multi-Tier Zones (N drompels ➔ N+1 sônes)",
+        "inside_range": "Binnen berik (aktyf tusken ûnder- en boppegrins)",
+        "outside_range": "Bûtenberik (aktyf bûten legere en boppegrins - omkeard)",
+        "above_limit": "Boppe limyt (aktyf as >= drompel)",
+        "below_limit": "Under limyt (aktyf as < drompel)"
+      }
+    }
+  }
+}

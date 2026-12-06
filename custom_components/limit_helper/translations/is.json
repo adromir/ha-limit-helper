@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Búðu til takmörkunarhjálp",
+        "description": "Flokkaðu hvaða talnaskynjara sem er í eigindleg mörk svæði, metið stök eða tvö mörk (innan/utan sviðs), með kraftmiklum einingarþröskuldum, haltu tímahleðslu og hysteresis til að útrýma titring.",
+        "data": {
+          "name": "Nafn",
+          "source_entity": "Númeric Target Entity",
+          "preset": "Forstilltar stillingar",
+          "mode": "Rekstrarhamur / hegðun",
+          "thresholds": "Þröskuldsgildi (aðskilin með kommum eða auðkenni eininga)",
+          "labels": "Ríki/svæðismerki (aðskilin með kommum)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "hold_time": "Biðtími / frákast (sekúndur)",
+          "gradient_threshold": "Viðvörunarþröskuldur halla (valfrjálst)",
+          "icon": "Tákn (valfrjálst)"
+        },
+        "data_description": {
+          "source_entity": "Veldu talnaskynjara (t.d. hitastig, rafhlöðu, afl, rakastig, CO2) eða input_number helper.",
+          "preset": "Veldu fljótlega forstillingu (t.d. rafhlöðu, þægindahitastig, innan/úti svið) eða veldu 'Sérsniðið'.",
+          "mode": "Rekstrarhegðun: 'Multi-Tier Zones', 'Inside Range' (innan marka), 'Outside Range' (öfug hegðun: viðvaranir utan marka), 'Above Limit' eða 'Below Limit'.",
+          "thresholds": "Kommuaðskilin tölur eða auðkenni eininga (t.d. '18, 24' eða 'inntaksnúmer.min_temp, 22.0, sensor.max_temp') fyrir kraftmikil mörk.",
+          "labels": "Nöfn fyrir virk ástand eða svæði aðskilin með kommum (t.d. 'inni, utan' eða 'lágt, eðlilegt, hátt, mikilvægt').",
+          "hysteresis": "HVAÐ ER HYSTERESIS? Hysteresis kemur í veg fyrir hraða kveikja/slökkva þegar gildi svífur rétt við mörk. Dæmi: Takmörk upp á 20°C með 0,5°C hysteresis kveikir á við 20,5°C og slekkur aðeins á sér þegar það fer niður fyrir 19,5°C, sem tryggir hreina skiptingu án þess að flökta.",
+          "hold_time": "Lágmarkssekúndur verður gildið stöðugt að vera í nýju ástandi áður en skipt er (0 = augnablik). Síar út stutta mælingabrodda.",
+          "gradient_threshold": "Kveikir á hallaviðvörun þegar mælingin hækkar eða lækkar hraðar en X einingar á mínútu (t.d. skyndilegt hitastig eða aflhækkun)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Vinsamlegast gefðu upp nafn.",
+      "empty_source": "Vinsamlegast veldu tölulega markeiningu.",
+      "empty_thresholds": "Vinsamlegast tilgreindu að minnsta kosti eitt þröskuldsgildi.",
+      "requires_two_thresholds": "Innan og utan sviðs stillingar krefjast að minnsta kosti tveggja þröskulda (neðri og efri mörk).",
+      "invalid_thresholds": "Viðmiðunarmörk verða að vera aðgreindar tölur með kommum eða gild einingarauðkenni (t.d. 18, 24 eða input_number.limit).",
+      "empty_labels": "Vinsamlegast tilgreindu merki um ástand/svæði."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stilla Limit Helper",
+        "description": "Stilltu markeiningu, forstillingu, stillingu, viðmiðunarmörkum, merkimiðum, hysteresis, stopptíma eða tákni.",
+        "data": {
+          "source_entity": "Númeric Target Entity",
+          "preset": "Forstilltar stillingar",
+          "mode": "Rekstrarhamur / hegðun",
+          "thresholds": "Þröskuldsgildi (aðskilin með kommum eða auðkenni eininga)",
+          "labels": "Ríki/svæðismerki (aðskilin með kommum)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "hold_time": "Biðtími / frákast (sekúndur)",
+          "gradient_threshold": "Viðvörunarþröskuldur halla (valfrjálst)",
+          "icon": "Tákn (valfrjálst)"
+        },
+        "data_description": {
+          "mode": "Rekstrarhegðun: 'Multi-Tier Zones', 'Inside Range', 'Outside Range' (öfugsnúið), 'Above Limit' eða 'Below Limit'.",
+          "thresholds": "Kommuaðskilin tölur eða auðkenni eininga (t.d. '18, 24' eða 'inntaksnúmer.mín_temp, 25.0').",
+          "labels": "Nöfn fyrir hvert svæði eða ríki aðskilin með kommu.",
+          "hysteresis": "HVAÐ ER HYSTERESIS? Hysteresis kemur í veg fyrir hraða kveikja/slökkva þegar gildi svífur rétt við mörk. Dæmi: 20°C mörk með 0,5°C hysteresis kveikir á við 20,5°C og slekkur aðeins á sér þegar það fer niður fyrir 19,5°C.",
+          "hold_time": "Sekúndur verður nýtt gildi að vera stöðugt áður en skipt er (0 = augnablik).",
+          "gradient_threshold": "Þröskuldur í einingum á mínútu til að greina hraða toppa eða fall."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Vinsamlegast veldu tölulega markeiningu.",
+      "empty_thresholds": "Vinsamlegast tilgreindu að minnsta kosti eitt þröskuldsgildi.",
+      "requires_two_thresholds": "Innan og utan sviðs stillingar krefjast að minnsta kosti tveggja þröskulda.",
+      "invalid_thresholds": "Þröskuldar verða að vera aðskildar tölur með kommum eða gild einingarauðkenni.",
+      "empty_labels": "Vinsamlegast tilgreindu merki um ástand/svæði."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Sérsniðin (skilgreindu þröskulda og merki hér að neðan)",
+        "inside_range": "Innan svið (venjulegt á milli 18 og 24)",
+        "outside_range": "Utan svið (viðvörun utan 18 og 24 - snúið)",
+        "above_limit": "Yfir mörkum (virkt þegar >= 25)",
+        "below_limit": "Undir mörkum (virkt þegar < 15)",
+        "battery": "Rafhlöðustaða (mikilvæg <20, lág <40, miðlungs <70, góð >=70)",
+        "comfort_temp": "Þægindishiti (kalt <18, þægilegt <24, heitt >=24)",
+        "humidity": "Raki (þurrt <30, ákjósanlegt <60, rakt >=60)",
+        "air_quality": "Loftgæði CO2 (gott <800, miðlungs <1200, lélegt <1800, mikilvægt >=1800)",
+        "power_standby": "Orkunotkun (Biðstaða <5, aðgerðalaus <200, Virk >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Fjöllaga svæði (N þröskuldar ➔ N+1 svæði)",
+        "inside_range": "Innansvið (virkt á milli neðri og efri marka)",
+        "outside_range": "Utan svið (virkt utan neðri og efri mörk - snúið)",
+        "above_limit": "Yfir mörkum (virkt þegar >= þröskuldur)",
+        "below_limit": "Undir mörkum (virkt þegar < þröskuldur)"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Muga Laguntzailea",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Muga Laguntzailea"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sortu Muga Laguntzailea",
+        "description": "Sailkatu edozein zenbakizko sentsore muga-eremu kualitatiboetan, ebaluatu muga bakunak edo bikoitzak (barruan/kanpoan), entitateen atalase dinamikoekin, eutsi denbora-desegitea eta histeresia jitter ezabatzeko.",
+        "data": {
+          "name": "Izena",
+          "source_entity": "Zenbakizko xede-entitatea",
+          "preset": "Aurrez ezarritako konfigurazioa",
+          "mode": "Funtzionamendu modua / Portaera",
+          "thresholds": "Atalase-balioak (komaz bereizitako zenbakiak edo entitate IDak)",
+          "labels": "Estatuaren/zonaren etiketak (komaz bereizita)",
+          "hysteresis": "Histeresia / Zarata Buffer",
+          "hold_time": "Eutsi denbora / Errebotea (segundoak)",
+          "gradient_threshold": "Gradientearen alerta atalasea (aukerakoa)",
+          "icon": "Ikonoa (aukerakoa)"
+        },
+        "data_description": {
+          "source_entity": "Hautatu zenbakizko sentsore bat (adibidez, tenperatura, bateria, potentzia, hezetasuna, CO2) edo input_number laguntzailea.",
+          "preset": "Hautatu aurrezarpen bizkor bat (adibidez, Bateria, Erosotasun Tenperatura, Barruan/Kanpoan) edo aukeratu 'Pertsonalizatua'.",
+          "mode": "Funtzionamendu-jokabidea: 'Multi-mailako eremuak', 'Barrutiaren barnean' (mugetan), 'Eremutik kanpo' (alderantzizko portaera: mugetatik kanpo abisatzen du), 'Mugaren gainetik' edo 'Mugaren azpian'.",
+          "thresholds": "Komaz bereizitako zenbakiak edo entitate IDak (adibidez, '18, 24' edo 'input_number.min_temp, 22.0, sensor.max_temp') muga dinamikoetarako.",
+          "labels": "Komaz bereizitako egoera edo zona aktiboen izenak (adibidez, 'barruan, kanpoan' edo 'baxua, normala, altua, kritikoa').",
+          "hysteresis": "ZER DA HISTERESIA? Histeresia pizteko/desaktibatzeko bizkor astintzea eragozten du balio bat muga batean eskuinera igarotzen denean. Adibidea: 20 °C-ko muga 0,5 °C histeresiarekin 20,5 °C-tan pizten da eta 19,5 °C-tik behera jaisten denean bakarrik itzaltzen da, txandakatze garbia bermatuz astindu gabe.",
+          "hold_time": "Gutxieneko segundotan balioak etengabe egon behar du egoera berrian aldatu aurretik (0 = instantea). Neurketa-puntu laburrak iragazten ditu.",
+          "gradient_threshold": "Gradiente-alerta bat abiarazten du neurketa minutuko X unitate baino azkarrago igotzen edo jaisten denean (adibidez, bat-bateko tenperatura edo potentzia igoera)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Mesedez, eman izena.",
+      "empty_source": "Mesedez, hautatu zenbakizko xede-entitate bat.",
+      "empty_thresholds": "Mesedez, zehaztu gutxienez atalase-balio bat.",
+      "requires_two_thresholds": "Barruko eta Kanpoko barrutiaren moduek gutxienez bi atalase behar dituzte (beheko eta goiko muga).",
+      "invalid_thresholds": "Atalaseek komaz bereizitako zenbakiak edo baliozko entitate IDak izan behar dute (adibidez, 18, 24 edo sarrera_zenbakia.muga).",
+      "empty_labels": "Mesedez, zehaztu egoera/zona etiketak."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfiguratu Limit Helper",
+        "description": "Doitu xede-entitatea, aurrez ezarritakoa, modua, atalaseak, etiketak, histeresia, errebotearen eusteko denbora edo ikonoa.",
+        "data": {
+          "source_entity": "Zenbakizko xede-entitatea",
+          "preset": "Aurrez ezarritako konfigurazioa",
+          "mode": "Funtzionamendu modua / Portaera",
+          "thresholds": "Atalase-balioak (komaz bereizitako zenbakiak edo entitate IDak)",
+          "labels": "Estatuaren/zonaren etiketak (komaz bereizita)",
+          "hysteresis": "Histeresia / Zarata Buffer",
+          "hold_time": "Eutsi denbora / Errebotea (segundoak)",
+          "gradient_threshold": "Gradientearen alerta atalasea (aukerakoa)",
+          "icon": "Ikonoa (aukerakoa)"
+        },
+        "data_description": {
+          "mode": "Funtzionamendu-jokabidea: 'Multi-mailako eremuak', 'Barrutiaren barnean', 'Eremutik kanpo' (alderantziz), 'Mugaren gainetik' edo 'Mugaren azpian'.",
+          "thresholds": "Komaz bereizitako zenbakiak edo entitate IDak (adibidez, '18, 24' edo 'input_number.min_temp, 25.0').",
+          "labels": "Zona edo estatu bakoitzaren izenak komaz bereizita.",
+          "hysteresis": "ZER DA HISTERESIA? Histeresia pizteko/desaktibatzeko bizkor astintzea eragozten du balio bat muga batean eskuinera igarotzen denean. Adibidea: 20 °C-ko muga 0,5 °C histeresiarekin 20,5 °C-tan pizten da eta 19,5 °C-tik behera jaisten denean bakarrik itzaltzen da.",
+          "hold_time": "Segundotan balio berri batek egonkor egon behar du aldatu baino lehen (0 = instantea).",
+          "gradient_threshold": "Atalasea minutuko unitateetan, puntu edo jaitsiera azkarrak hautemateko."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Mesedez, hautatu zenbakizko xede-entitate bat.",
+      "empty_thresholds": "Mesedez, zehaztu gutxienez atalase-balio bat.",
+      "requires_two_thresholds": "Barruko eta Kanpoko barruti moduek gutxienez bi atalase behar dituzte.",
+      "invalid_thresholds": "Atalaseek komaz bereizitako zenbakiak edo baliozko entitate IDak izan behar dute.",
+      "empty_labels": "Mesedez, zehaztu egoera/zona etiketak."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Pertsonalizatua (definitu behean atalaseak eta etiketak)",
+        "inside_range": "Barruan (normala 18 eta 24 artean)",
+        "outside_range": "Kanpoko eremua (Alerta 18 eta 24 kanpo - Alderantziz)",
+        "above_limit": "Mugaren gainetik (aktibo >= 25 denean)",
+        "below_limit": "Mugaren azpitik (aktiboa < 15 denean)",
+        "battery": "Bateriaren egoera (kritikoa <20, baxua <40, ertaina <70, ona >=70)",
+        "comfort_temp": "Erosotasun-tenperatura (Hotza <18, Erosoa <24, Beroa >=24)",
+        "humidity": "Hezetasuna (Lehorra <30, Optimoa <60, Hezea >=60)",
+        "air_quality": "Airearen kalitatea CO2 (ona <800, ertaina <1200, eskasa <1800, kritikoa >=1800)",
+        "power_standby": "Energia-kontsumoa (Itxarotea <5, Inaktibo <200, Aktiboa >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Maila anitzeko eremuak (N atalase ➔ N+1 zona)",
+        "inside_range": "Barrutik barrukoa (Beheko eta goiko mugaren artean aktiboa)",
+        "outside_range": "Kanpoko eremua (Aktiboa beheko eta goiko mugatik kanpo - Alderantzikatua)",
+        "above_limit": "Mugaren gainetik (Aktiboa >= atalasea denean)",
+        "below_limit": "Mugaren azpian (aktiboa < atalasea denean)"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Stvorite Limit Helper",
+        "description": "Kategorizirajte bilo koji numerički senzor u kvalitativne granične zone, procijenite jednostruke ili dvostruke granice (unutar/izvan raspona), s dinamičkim pragovima entiteta, smanjenjem odbijanja vremena zadržavanja i histerezom za uklanjanje podrhtavanja.",
+        "data": {
+          "name": "Ime",
+          "source_entity": "Numerički ciljni entitet",
+          "preset": "Unaprijed postavljena konfiguracija",
+          "mode": "Način rada/ponašanje",
+          "thresholds": "Vrijednosti praga (brojevi odvojeni zarezima ili ID-ovi entiteta)",
+          "labels": "Oznake države/zone (odvojene zarezom)",
+          "hysteresis": "Histereza / međuspremnik buke",
+          "hold_time": "Vrijeme zadržavanja/odbijanje (sekunde)",
+          "gradient_threshold": "Prag upozorenja za gradijent (neobavezno)",
+          "icon": "Ikona (nije obavezno)"
+        },
+        "data_description": {
+          "source_entity": "Odaberite numerički senzor (npr. temperatura, baterija, napajanje, vlažnost, CO2) ili input_number pomoćnik.",
+          "preset": "Odaberite brzu zadanu postavku (npr. Baterija, Ugodna temperatura, Unutarnji/izvan raspon) ili odaberite \"Prilagođeno\".",
+          "mode": "Operativno ponašanje: 'Multi-Tier Zones', 'Inside Range' (u granicama), 'Outside Range' (obrnuto ponašanje: upozorava izvan granica), 'Above Limit' ili 'Below Limit'.",
+          "thresholds": "Brojevi odvojeni zarezima ili ID-ovi entiteta (npr. '18, 24' ili 'input_number.min_temp, 22.0, sensor.max_temp') za dinamička ograničenja.",
+          "labels": "Nazivi za aktivna stanja ili zone odvojeni zarezima (npr. \"unutar, izvana\" ili \"nisko, normalno, visoko, kritično\").",
+          "hysteresis": "ŠTO JE HISTEREZA? Histereza sprječava brzo uključivanje/isključivanje treptanja kada vrijednost lebdi točno na granici. Primjer: Ograničenje od 20°C s histerezom od 0,5°C uključuje se na 20,5°C i ISKLJUČUJE samo jednom kada padne ispod 19,5°C, osiguravajući čisto prebacivanje bez podrhtavanja.",
+          "hold_time": "Najmanje sekunde vrijednost mora stalno ostati u novom stanju prije prebacivanja (0 = trenutak). Filtrira kratke skokove mjerenja.",
+          "gradient_threshold": "Pokreće upozorenje o gradijentu kada mjerenje raste ili pada brže od X jedinica u minuti (npr. iznenadna temperatura ili skok struje)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Navedite ime.",
+      "empty_source": "Odaberite numerički ciljni entitet.",
+      "empty_thresholds": "Navedite barem jednu vrijednost praga.",
+      "requires_two_thresholds": "Načini rada Inside i Outside Range zahtijevaju najmanje dva praga (donju i gornju granicu).",
+      "invalid_thresholds": "Pragovi moraju biti brojevi odvojeni zarezima ili valjani ID-ovi entiteta (npr. 18, 24 ili input_number.limit).",
+      "empty_labels": "Navedite oznake države/zone."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurirajte Limit Helper",
+        "description": "Prilagodite ciljni entitet, unaprijed postavljenu postavku, način rada, pragove, oznake, histerezu, vrijeme zadržavanja odbijanja odbijanja ili ikonu.",
+        "data": {
+          "source_entity": "Numerički ciljni entitet",
+          "preset": "Unaprijed postavljena konfiguracija",
+          "mode": "Način rada/ponašanje",
+          "thresholds": "Vrijednosti praga (brojevi odvojeni zarezima ili ID-ovi entiteta)",
+          "labels": "Oznake države/zone (odvojene zarezom)",
+          "hysteresis": "Histereza / međuspremnik buke",
+          "hold_time": "Vrijeme zadržavanja/odbijanje (sekunde)",
+          "gradient_threshold": "Prag upozorenja za gradijent (neobavezno)",
+          "icon": "Ikona (nije obavezno)"
+        },
+        "data_description": {
+          "mode": "Radno ponašanje: 'Višeslojne zone', 'Unutarnji domet', 'Izvan dometa' (obrnuto), 'Iznad ograničenja' ili 'Ispod ograničenja'.",
+          "thresholds": "Brojevi odvojeni zarezima ili ID-ovi entiteta (npr. '18, 24' ili 'input_number.min_temp, 25.0').",
+          "labels": "Imena za svaku zonu ili državu odvojena zarezom.",
+          "hysteresis": "ŠTO JE HISTEREZA? Histereza sprječava brzo uključivanje/isključivanje treptanja kada vrijednost lebdi točno na granici. Primjer: Ograničenje od 20°C s histerezom od 0,5°C uključuje se na 20,5°C i ISKLJUČUJE se samo kada padne ispod 19,5°C.",
+          "hold_time": "Sekundi nova vrijednost mora ostati stabilna prije prebacivanja (0 = trenutak).",
+          "gradient_threshold": "Prag u jedinicama po minuti za otkrivanje brzih skokova ili padova."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Odaberite numerički ciljni entitet.",
+      "empty_thresholds": "Navedite barem jednu vrijednost praga.",
+      "requires_two_thresholds": "Načini rada Inside i Outside Range zahtijevaju najmanje dva praga.",
+      "invalid_thresholds": "Pragovi moraju biti brojevi odvojeni zarezima ili važeći ID entiteta.",
+      "empty_labels": "Navedite oznake države/zone."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Prilagođeno (dolje definirajte pragove i oznake)",
+        "inside_range": "Unutarnji raspon (normalno između 18 i 24)",
+        "outside_range": "Izvan dometa (upozorenje izvan 18 i 24 - obrnuto)",
+        "above_limit": "Iznad ograničenja (aktivno kada je >= 25)",
+        "below_limit": "Ispod granice (aktivno kada je < 15)",
+        "battery": "Status baterije (kritično <20, nisko <40, srednje <70, dobro >=70)",
+        "comfort_temp": "Ugodna temperatura (hladno <18, ugodno <24, vruće >=24)",
+        "humidity": "Vlažnost (suho <30, optimalno <60, vlažno >=60)",
+        "air_quality": "Kvaliteta zraka CO2 (dobra <800, umjerena <1200, loša <1800, kritična >=1800)",
+        "power_standby": "Potrošnja energije (pripravnost <5, neaktivnost <200, aktivno >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Zone s više razina (N pragova ➔ N+1 zona)",
+        "inside_range": "Unutarnji raspon (aktivan između donje i gornje granice)",
+        "outside_range": "Izvan raspona (aktivno izvan donje i gornje granice - obrnuto)",
+        "above_limit": "Iznad ograničenja (aktivno kada je >= prag)",
+        "below_limit": "Ispod granice (aktivno kada je < prag)"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Vytvořte pomocníka pro omezení",
+        "description": "Roztřiďte libovolný numerický senzor do kvalitativních limitních zón, vyhodnoťte jednoduché nebo dvojité hranice (uvnitř/vně rozsahu), s dynamickými prahovými hodnotami entit, odskokem doby zadržení a hysterezí pro eliminaci jitteru.",
+        "data": {
+          "name": "Jméno",
+          "source_entity": "Numerická cílová entita",
+          "preset": "Přednastavená konfigurace",
+          "mode": "Provozní režim / Chování",
+          "thresholds": "Prahové hodnoty (čísla oddělená čárkami nebo ID entit)",
+          "labels": "Štítky státu/zón (oddělené čárkami)",
+          "hysteresis": "Hystereze / Noise Buffer",
+          "hold_time": "Doba držení / odskočení (sekundy)",
+          "gradient_threshold": "Prahová hodnota upozornění přechodu (volitelné)",
+          "icon": "Ikona (volitelné)"
+        },
+        "data_description": {
+          "source_entity": "Vyberte číselný senzor (např. teplota, baterie, výkon, vlhkost, CO2) nebo pomocníka input_number.",
+          "preset": "Vyberte rychlou předvolbu (např. Baterie, Komfortní teplota, Vnitřní/Vnější rozsah) nebo zvolte „Vlastní“.",
+          "mode": "Provozní chování: 'Multi-Tier Zones', 'Uvnitř rozsahu' (v mezích), 'Mimo rozsah' (obrácené chování: výstrahy mimo hranice), 'Nad limitem' nebo 'Pod limitem'.",
+          "thresholds": "Čísla oddělená čárkami nebo ID entit (např. '18, 24' nebo 'input_number.min_temp, 22.0, sensor.max_temp') pro dynamické limity.",
+          "labels": "Názvy aktivních stavů nebo zón oddělené čárkami (např. „uvnitř, vně“ nebo „nízké, normální, vysoké, kritické“).",
+          "hysteresis": "CO JE HYSTEREZE? Hystereze zabraňuje rychlému zapínání a vypínání, když se hodnota pohybuje přímo na hranici. Příklad: Limit 20 °C s hysterezí 0,5 °C se zapne při 20,5 °C a vypne se pouze tehdy, když klesne pod 19,5 °C, což zajišťuje čisté spínání bez chvění.",
+          "hold_time": "Minimálně v sekundách musí hodnota před přepnutím nepřetržitě zůstat v novém stavu (0 = okamžitý). Filtruje krátké špičky měření.",
+          "gradient_threshold": "Spustí výstrahu gradientu, když měření stoupá nebo klesá rychleji než X jednotek za minutu (např. náhlá teplota nebo přepětí)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Zadejte jméno.",
+      "empty_source": "Vyberte prosím číselnou cílovou entitu.",
+      "empty_thresholds": "Zadejte prosím alespoň jednu prahovou hodnotu.",
+      "requires_two_thresholds": "Režimy Inside a Outside Range vyžadují alespoň dvě prahové hodnoty (spodní a horní mez).",
+      "invalid_thresholds": "Mezní hodnoty musí být čísla oddělená čárkami nebo platná ID entit (např. 18, 24 nebo input_number.limit).",
+      "empty_labels": "Zadejte štítky státu/zón."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Nakonfigurujte pomocníka pro omezení",
+        "description": "Upravte cílovou entitu, předvolbu, režim, prahové hodnoty, štítky, hysterezi, dobu zadržení odrazu nebo ikonu.",
+        "data": {
+          "source_entity": "Numerická cílová entita",
+          "preset": "Přednastavená konfigurace",
+          "mode": "Provozní režim / Chování",
+          "thresholds": "Prahové hodnoty (čísla oddělená čárkami nebo ID entit)",
+          "labels": "Štítky státu/zón (oddělené čárkami)",
+          "hysteresis": "Hystereze / Noise Buffer",
+          "hold_time": "Doba držení / odskočení (sekundy)",
+          "gradient_threshold": "Prahová hodnota upozornění přechodu (volitelné)",
+          "icon": "Ikona (volitelné)"
+        },
+        "data_description": {
+          "mode": "Provozní chování: 'Multi-Tier Zones', 'Inside Range', 'Mimo rozsah' (převrácené), 'Nad limitem' nebo 'Pod limitem'.",
+          "thresholds": "Čísla nebo ID entit oddělená čárkami (např. '18, 24' nebo 'input_number.min_temp, 25.0').",
+          "labels": "Názvy pro každou zónu nebo stát oddělené čárkou.",
+          "hysteresis": "CO JE HYSTEREZE? Hystereze zabraňuje rychlému zapínání a vypínání, když se hodnota pohybuje přímo na hranici. Příklad: Limit 20 °C s hysterezí 0,5 °C se zapne při 20,5 °C a vypne se pouze tehdy, když klesne pod 19,5 °C.",
+          "hold_time": "V sekundách musí nová hodnota zůstat stabilní před přepnutím (0 = okamžitý).",
+          "gradient_threshold": "Práh v jednotkách za minutu pro detekci rychlých špiček nebo poklesů."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Vyberte prosím číselnou cílovou entitu.",
+      "empty_thresholds": "Zadejte prosím alespoň jednu prahovou hodnotu.",
+      "requires_two_thresholds": "Režimy Inside a Outside Range vyžadují alespoň dvě prahové hodnoty.",
+      "invalid_thresholds": "Mezní hodnoty musí být čísla oddělená čárkami nebo platná ID entit.",
+      "empty_labels": "Zadejte štítky státu/zón."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Vlastní (níže definujte limity a štítky)",
+        "inside_range": "Vnitřní rozsah (normální mezi 18 a 24)",
+        "outside_range": "Mimo rozsah (upozornění mimo 18 a 24 – převrácené)",
+        "above_limit": "Nad limit (aktivní, když >= 25)",
+        "below_limit": "Pod limitem (aktivní, když < 15)",
+        "battery": "Stav baterie (kritická <20, nízká <40, střední <70, dobrá >=70)",
+        "comfort_temp": "Komfortní teplota (studená <18, pohodlná <24, horká >=24)",
+        "humidity": "Vlhkost (suché <30, optimální <60, vlhké >=60)",
+        "air_quality": "Kvalita vzduchu CO2 (dobrá <800, střední <1200, špatná <1800, kritická >=1800)",
+        "power_standby": "Spotřeba energie (pohotovostní režim <5, nečinnost <200, aktivní >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Vícevrstvé zóny (N prahů ➔ N+1 zón)",
+        "inside_range": "Uvnitř rozsahu (aktivní mezi dolní a horní hranicí)",
+        "outside_range": "Mimo rozsah (aktivní mimo spodní a horní mez – převrácené)",
+        "above_limit": "Nad limit (aktivní, když >= práh)",
+        "below_limit": "Pod limitem (aktivní, když < práh)"
+      }
+    }
+  }
+}

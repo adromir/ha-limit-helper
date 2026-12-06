@@ -1,0 +1,107 @@
+{
+  "title": "Limit palīgs",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit palīgs"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Izveidojiet ierobežojumu palīgu",
+        "description": "Klasificējiet jebkuru ciparu sensoru kvalitatīvās robežzonās, novērtējiet vienas vai dubultās robežas (diapazona iekšpusē/ārpus), izmantojot dinamiskās entītiju sliekšņus, aizturēšanas laika atlēcienu un histerēzi, lai novērstu nervozitāti.",
+        "data": {
+          "name": "Vārds",
+          "source_entity": "Skaitliskā mērķa entītija",
+          "preset": "Iepriekš iestatītā konfigurācija",
+          "mode": "Darbības režīms/uzvedība",
+          "thresholds": "Sliekšņa vērtības (komatatdalīti skaitļi vai entītiju ID)",
+          "labels": "Stāvokļa/zonu etiķetes (atdalītas ar komatu)",
+          "hysteresis": "Histerēze / trokšņu buferis",
+          "hold_time": "Aizturēšanas laiks/atlēciens (sekundēs)",
+          "gradient_threshold": "Gradienta brīdinājuma slieksnis (neobligāti)",
+          "icon": "Ikona (neobligāti)"
+        },
+        "data_description": {
+          "source_entity": "Atlasiet ciparu sensoru (piem., temperatūras, akumulatora, strāvas, mitruma, CO2) vai input_number palīgu.",
+          "preset": "Izvēlieties ātro priekšiestatījumu (piemēram, akumulators, komforta temperatūra, iekšējais/ārpus diapazons) vai izvēlieties \"Pielāgots\".",
+          "mode": "Darbības uzvedība: \"Daudzlīmeņu zonas\", \"Darbības iekšpuse\" (ierobežās), \"Ārpus diapazona\" (apgriezta darbība: brīdinājumi ārpus robežām), \"Virs robežas\" vai \"Zem robeža\".",
+          "thresholds": "Ar komatiem atdalīti skaitļi vai entītiju ID (piemēram, “18, 24” vai “input_number.min_temp, 22.0, sensor.max_temp”) dinamiskiem ierobežojumiem.",
+          "labels": "Aktīvo stāvokļu vai zonu nosaukumi, kas atdalīti ar komatiem (piemēram, “iekšā, ārpusē” vai “zems, normāls, augsts, kritisks”).",
+          "hysteresis": "KAS IR HITERĒZE? Histerēze novērš ātru ieslēgšanos/izslēgšanu, kad vērtība atrodas tieši uz robežas. Piemērs: 20°C robeža ar 0,5°C histerēzi tiek IESLĒGTA pie 20,5°C un izslēdzas tikai tad, kad temperatūra nokrītas zem 19,5°C, nodrošinot tīru pārslēgšanos bez plandīšanās.",
+          "hold_time": "Minimālais sekundes vērtībai ir nepārtraukti jāpaliek jaunajā stāvoklī pirms pārslēgšanas (0 = tūlītēja). Izfiltrē īsus mērījumu tapas.",
+          "gradient_threshold": "Iedarbina gradienta brīdinājumu, ja mērījums palielinās vai samazinās ātrāk par X vienībām minūtē (piemēram, pēkšņs temperatūras vai jaudas pārspriegums)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Lūdzu, norādiet vārdu.",
+      "empty_source": "Lūdzu, atlasiet ciparu mērķa entītiju.",
+      "empty_thresholds": "Lūdzu, norādiet vismaz vienu sliekšņa vērtību.",
+      "requires_two_thresholds": "Iekšējā un ārējā diapazona režīmiem ir nepieciešami vismaz divi sliekšņi (apakšējā un augšējā robeža).",
+      "invalid_thresholds": "Sliekšņiem ir jābūt ar komatu atdalītiem cipariem vai derīgiem entītijas ID (piemēram, 18, 24 vai ievades_skaitlis.ierobežojums).",
+      "empty_labels": "Lūdzu, norādiet valsts/zonas etiķetes."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurējiet ierobežojumu palīgu",
+        "description": "Pielāgojiet mērķa entītiju, sākotnējo iestatījumu, režīmu, sliekšņus, iezīmes, histerēzi, atlēciena aizturēšanas laiku vai ikonu.",
+        "data": {
+          "source_entity": "Skaitliskā mērķa entītija",
+          "preset": "Iepriekš iestatītā konfigurācija",
+          "mode": "Darbības režīms/uzvedība",
+          "thresholds": "Sliekšņa vērtības (komatatdalīti skaitļi vai entītiju ID)",
+          "labels": "Stāvokļa/zonu etiķetes (atdalītas ar komatu)",
+          "hysteresis": "Histerēze / trokšņu buferis",
+          "hold_time": "Aizturēšanas laiks/atlēciens (sekundēs)",
+          "gradient_threshold": "Gradienta brīdinājuma slieksnis (neobligāti)",
+          "icon": "Ikona (neobligāti)"
+        },
+        "data_description": {
+          "mode": "Darbības uzvedība: \"Daudzlīmeņu zonas\", \"Darbības iekšpuse\", \"Ārpus diapazona\" (apgriezta), \"Virs robežas\" vai \"Zem robeža\".",
+          "thresholds": "Ar komatu atdalīti skaitļi vai entītiju ID (piemēram, “18, 24” vai “ievades_skaitlis.min_temp, 25,0”).",
+          "labels": "Katras zonas vai valsts nosaukumi, atdalot tos ar komatu.",
+          "hysteresis": "KAS IR HITERĒZE? Histerēze novērš ātru ieslēgšanos/izslēgšanu, kad vērtība atrodas tieši uz robežas. Piemērs: 20°C robeža ar 0,5°C histerēzi tiek IESLĒGTA pie 20,5°C un izslēdzas tikai tad, kad temperatūra nokrītas zem 19,5°C.",
+          "hold_time": "Sekundes jaunai vērtībai ir jāpaliek stabilai pirms pārslēgšanas (0 = tūlītēja).",
+          "gradient_threshold": "Slieksnis vienībās minūtē, lai noteiktu straujus lēcienus vai kritumus."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Lūdzu, atlasiet ciparu mērķa entītiju.",
+      "empty_thresholds": "Lūdzu, norādiet vismaz vienu sliekšņa vērtību.",
+      "requires_two_thresholds": "Režīmiem Inside un Outside Range ir nepieciešami vismaz divi sliekšņi.",
+      "invalid_thresholds": "Sliekšņiem ir jābūt ar komatu atdalītiem cipariem vai derīgiem entītijas ID.",
+      "empty_labels": "Lūdzu, norādiet valsts/zonas etiķetes."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Pielāgots (tālāk definējiet sliekšņus un iezīmes)",
+        "inside_range": "Iekšā diapazonā (parasti no 18 līdz 24)",
+        "outside_range": "Ārpus diapazona (brīdinājums ārpus 18 un 24 — apgriezts)",
+        "above_limit": "Virs limita (aktīvs, ja >= 25)",
+        "below_limit": "Zem limita (aktīvs, ja < 15)",
+        "battery": "Akumulatora statuss (kritisks <20, zems <40, vidējs <70, labs >=70)",
+        "comfort_temp": "Komforta temperatūra (auksts <18, ērts <24, karsts >=24)",
+        "humidity": "Mitrums (sauss <30, optimāls <60, mitrs >=60)",
+        "air_quality": "Gaisa kvalitāte CO2 (laba <800, mērena <1200, slikta <1800, kritiska >=1800)",
+        "power_standby": "Enerģijas patēriņš (gaidstāve <5, dīkstāve <200, aktīva >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Daudzlīmeņu zonas (N sliekšņi ➔ N+1 zonas)",
+        "inside_range": "Diapazona iekšpusē (aktīvs starp apakšējo un augšējo robežu)",
+        "outside_range": "Ārpus diapazona (aktīvs ārpus apakšējās un augšējās robežas — apgriezts)",
+        "above_limit": "Virs limita (aktīvs, ja >= slieksnis)",
+        "below_limit": "Zem limita (aktīvs, ja < slieksnis)"
+      }
+    }
+  }
+}

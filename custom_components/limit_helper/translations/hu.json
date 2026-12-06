@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Limit Helper létrehozása",
+        "description": "Kategorizáljon bármely numerikus érzékelőt minőségi határzónákba, értékelje ki az egyszeres vagy kettős korlátokat (tartományon belül/külső), dinamikus entitásküszöbökkel, tartási idő visszapattanásával és hiszterézissel a jitter kiküszöbölése érdekében.",
+        "data": {
+          "name": "Név",
+          "source_entity": "Numerikus cél entitás",
+          "preset": "Előre beállított konfiguráció",
+          "mode": "Üzemmód / Viselkedés",
+          "thresholds": "Küszöbértékek (vesszővel elválasztott számok vagy entitásazonosítók)",
+          "labels": "Állapot-/zónacímkék (vesszővel elválasztva)",
+          "hysteresis": "Hiszterézis / Zajpuffer",
+          "hold_time": "Tartási idő / visszapattanás (másodperc)",
+          "gradient_threshold": "Gradiens riasztási küszöb (opcionális)",
+          "icon": "Ikon (nem kötelező)"
+        },
+        "data_description": {
+          "source_entity": "Válasszon ki egy numerikus érzékelőt (pl. hőmérséklet, akkumulátor, energia, páratartalom, CO2) vagy a bemeneti_szám segítőt.",
+          "preset": "Válasszon egy gyors előre beállítást (pl. Akkumulátor, Kényelmi hőmérséklet, Tartományon belüli/Külső tartomány), vagy válassza az „Egyéni” lehetőséget.",
+          "mode": "Működési viselkedés: 'Multi-Tier Zones', 'Inside Range' (határokon belül), 'Outside Range' (fordított viselkedés: riasztások határokon kívül), 'Határ felett' vagy 'Határ alatt'.",
+          "thresholds": "Vesszővel elválasztott számok vagy entitásazonosítók (pl. '18, 24' vagy 'bemeneti_szám.min_hőmérséklet, 22.0, sensor.max_temp') a dinamikus korlátokhoz.",
+          "labels": "Az aktív állapotok vagy zónák nevei vesszővel elválasztva (pl. „belül, kívül” vagy „alacsony, normál, magas, kritikus”).",
+          "hysteresis": "MI A HISZTERÉZIS? A hiszterézis megakadályozza a gyors be-/kikapcsolást, amikor egy érték közvetlenül a határon lebeg. Példa: A 20 °C-os határérték 0,5 °C-os hiszterézissel 20,5 °C-on kapcsol be, és csak akkor kapcsol ki, ha a hőmérséklet 19,5 °C alá esik, így biztosítva a tiszta kapcsolást, csapkodás nélkül.",
+          "hold_time": "Minimum másodpercig az értéknek folyamatosan az új állapotban kell maradnia a váltás előtt (0 = pillanatnyi). Kiszűri a rövid mérési tüskéket.",
+          "gradient_threshold": "Gradiens riasztást vált ki, ha a mérési érték percenként X egységnél gyorsabban emelkedik vagy csökken (pl. hirtelen hőmérséklet- vagy túlfeszültség-emelkedés)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Kérjük, adjon meg egy nevet.",
+      "empty_source": "Kérjük, válasszon egy numerikus cél entitást.",
+      "empty_thresholds": "Kérjük, adjon meg legalább egy küszöbértéket.",
+      "requires_two_thresholds": "Az Inside és Outside Range módokhoz legalább két küszöbértékre van szükség (alsó és felső határ).",
+      "invalid_thresholds": "A küszöbértékeknek vesszővel elválasztott számoknak vagy érvényes entitásazonosítóknak kell lenniük (pl. 18, 24 vagy input_number.limit).",
+      "empty_labels": "Kérjük, adja meg az állam/zóna címkéit."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "A Limit Helper konfigurálása",
+        "description": "Módosítsa a cél entitást, az előre beállított értéket, a módot, a küszöbértékeket, a címkéket, a hiszterézist, a visszapattanási tartási időt vagy az ikont.",
+        "data": {
+          "source_entity": "Numerikus cél entitás",
+          "preset": "Előre beállított konfiguráció",
+          "mode": "Üzemmód / Viselkedés",
+          "thresholds": "Küszöbértékek (vesszővel elválasztott számok vagy entitásazonosítók)",
+          "labels": "Állapot-/zónacímkék (vesszővel elválasztva)",
+          "hysteresis": "Hiszterézis / Zajpuffer",
+          "hold_time": "Tartási idő / visszapattanás (másodperc)",
+          "gradient_threshold": "Gradiens riasztási küszöb (opcionális)",
+          "icon": "Ikon (nem kötelező)"
+        },
+        "data_description": {
+          "mode": "Működési viselkedés: „Többszintű zónák”, „Tartományon belül”, „Tartományon kívül” (fordított), „Határ felett” vagy „Határ alatt”.",
+          "thresholds": "Vesszővel elválasztott számok vagy entitásazonosítók (pl. „18, 24” vagy „bemeneti_szám.min_hőmérséklet, 25,0”).",
+          "labels": "Az egyes zónák vagy államok nevei vesszővel elválasztva.",
+          "hysteresis": "MI A HISZTERÉZIS? A hiszterézis megakadályozza a gyors be-/kikapcsolást, amikor egy érték közvetlenül a határon lebeg. Példa: A 20 °C-os határérték 0,5 °C-os hiszterézissel 20,5 °C-on kapcsol be, és csak akkor kapcsol ki, ha a hőmérséklet 19,5 °C alá esik.",
+          "hold_time": "Másodpercekkel az új értéknek stabilnak kell maradnia a váltás előtt (0 = azonnali).",
+          "gradient_threshold": "Egység/perc küszöbérték a gyors kiugrások vagy esések észleléséhez."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Kérjük, válasszon egy numerikus cél entitást.",
+      "empty_thresholds": "Kérjük, adjon meg legalább egy küszöbértéket.",
+      "requires_two_thresholds": "Az Inside és Outside Range módokhoz legalább két küszöbérték szükséges.",
+      "invalid_thresholds": "A küszöbértékeknek vesszővel elválasztott számoknak vagy érvényes entitásazonosítóknak kell lenniük.",
+      "empty_labels": "Kérjük, adja meg az állam/zóna címkéit."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Egyéni (határértékek és címkék meghatározása alább)",
+        "inside_range": "Tartományon belül (normál 18 és 24 között)",
+        "outside_range": "Tartományon kívül (riasztás 18-on és 24-en kívül – fordított)",
+        "above_limit": "Határ felett (aktív, ha >= 25)",
+        "below_limit": "Határérték alatt (aktív, ha < 15)",
+        "battery": "Az akkumulátor állapota (kritikus <20, alacsony <40, közepes <70, jó >=70)",
+        "comfort_temp": "Komfort hőmérséklet (hideg <18, kényelmes <24, meleg >=24)",
+        "humidity": "Páratartalom (Száraz <30, Optimális <60, Páratartalom >=60)",
+        "air_quality": "Levegőminőség CO2 (jó <800, Közepes <1200, Gyenge <1800, Kritikus >=1800)",
+        "power_standby": "Energiafogyasztás (Készenléti állapot <5, Üresjárat <200, Aktív >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Többszintű zónák (N küszöbérték ➔ N+1 zóna)",
+        "inside_range": "Tartományon belül (aktív az alsó és a felső határ között)",
+        "outside_range": "Tartományon kívül (aktív az alsó és felső határon kívül – fordított)",
+        "above_limit": "Határ felett (Aktív, ha >= küszöbérték)",
+        "below_limit": "Határérték alatt (Aktív, ha < küszöbérték)"
+      }
+    }
+  }
+}

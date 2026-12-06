@@ -1,0 +1,107 @@
+{
+  "title": "Trình trợ giúp giới hạn",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Trình trợ giúp giới hạn"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tạo trình trợ giúp giới hạn",
+        "description": "Phân loại bất kỳ cảm biến số nào thành các vùng giới hạn định tính, đánh giá các giới hạn đơn hoặc kép (phạm vi bên trong/bên ngoài), với các ngưỡng thực thể động, khả năng gỡ lỗi thời gian giữ và độ trễ để loại bỏ hiện tượng giật.",
+        "data": {
+          "name": "Tên",
+          "source_entity": "Thực thể mục tiêu bằng số",
+          "preset": "Cấu hình cài sẵn",
+          "mode": "Chế độ hoạt động / Hành vi",
+          "thresholds": "Giá trị ngưỡng (số được phân tách bằng dấu phẩy hoặc ID thực thể)",
+          "labels": "Nhãn trạng thái / vùng (được phân tách bằng dấu phẩy)",
+          "hysteresis": "Độ trễ / Bộ đệm tiếng ồn",
+          "hold_time": "Thời gian giữ/gỡ lỗi (giây)",
+          "gradient_threshold": "Ngưỡng cảnh báo độ dốc (tùy chọn)",
+          "icon": "Biểu tượng (tùy chọn)"
+        },
+        "data_description": {
+          "source_entity": "Chọn một cảm biến số (ví dụ: nhiệt độ, pin, nguồn, độ ẩm, CO2) hoặc trình trợ giúp input_number.",
+          "preset": "Chọn cài đặt trước nhanh (ví dụ: Pin, Nhiệt độ thoải mái, Phạm vi bên trong/bên ngoài) hoặc chọn 'Tùy chỉnh'.",
+          "mode": "Hành vi vận hành: 'Vùng nhiều tầng', 'Phạm vi bên trong' (trong giới hạn), 'Phạm vi bên ngoài' (hành vi đảo ngược: cảnh báo bên ngoài giới hạn), 'Giới hạn trên' hoặc 'Giới hạn dưới'.",
+          "thresholds": "Các số hoặc ID thực thể được phân tách bằng dấu phẩy (ví dụ: '18, 24' hoặc 'input_number.min_temp, 22.0, cảm biến.max_temp') cho giới hạn động.",
+          "labels": "Tên cho các trạng thái hoặc vùng hoạt động được phân tách bằng dấu phẩy (ví dụ: 'bên trong, bên ngoài' hoặc 'thấp, bình thường, cao, quan trọng').",
+          "hysteresis": "Độ trễ là gì? Độ trễ ngăn cản việc bật/tắt nhanh khi một giá trị dao động ngay trên một ranh giới. Ví dụ: Giới hạn 20°C với độ trễ 0,5°C BẬT ở 20,5°C và chỉ TẮT khi nhiệt độ giảm xuống dưới 19,5°C, đảm bảo chuyển mạch sạch mà không bị rung.",
+          "hold_time": "Số giây tối thiểu giá trị phải liên tục ở trạng thái mới trước khi chuyển đổi (0 = tức thời). Lọc ra các xung đo ngắn.",
+          "gradient_threshold": "Kích hoạt cảnh báo độ dốc khi phép đo tăng hoặc giảm nhanh hơn X đơn vị mỗi phút (ví dụ: nhiệt độ đột ngột hoặc tăng điện)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Vui lòng cung cấp tên.",
+      "empty_source": "Vui lòng chọn một thực thể mục tiêu bằng số.",
+      "empty_thresholds": "Vui lòng chỉ định ít nhất một giá trị ngưỡng.",
+      "requires_two_thresholds": "Chế độ Phạm vi Bên trong và Bên ngoài yêu cầu ít nhất hai ngưỡng (giới hạn dưới và giới hạn trên).",
+      "invalid_thresholds": "Ngưỡng phải là số được phân tách bằng dấu phẩy hoặc ID thực thể hợp lệ (ví dụ: 18, 24 hoặc input_number.limit).",
+      "empty_labels": "Vui lòng chỉ định nhãn tiểu bang/khu vực."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Định cấu hình Trình trợ giúp giới hạn",
+        "description": "Điều chỉnh thực thể đích, giá trị đặt trước, chế độ, ngưỡng, nhãn, độ trễ, thời gian giữ gỡ lỗi hoặc biểu tượng.",
+        "data": {
+          "source_entity": "Thực thể mục tiêu bằng số",
+          "preset": "Cấu hình cài sẵn",
+          "mode": "Chế độ hoạt động / Hành vi",
+          "thresholds": "Giá trị ngưỡng (số được phân tách bằng dấu phẩy hoặc ID thực thể)",
+          "labels": "Nhãn trạng thái / vùng (được phân tách bằng dấu phẩy)",
+          "hysteresis": "Độ trễ / Bộ đệm tiếng ồn",
+          "hold_time": "Thời gian giữ/gỡ lỗi (giây)",
+          "gradient_threshold": "Ngưỡng cảnh báo độ dốc (tùy chọn)",
+          "icon": "Biểu tượng (tùy chọn)"
+        },
+        "data_description": {
+          "mode": "Hành vi vận hành: 'Vùng nhiều tầng', 'Phạm vi bên trong', 'Phạm vi bên ngoài' (đảo ngược), 'Giới hạn trên' hoặc 'Dưới giới hạn'.",
+          "thresholds": "Các số hoặc ID thực thể được phân tách bằng dấu phẩy (ví dụ: '18, 24' hoặc 'input_number.min_temp, 25.0').",
+          "labels": "Tên cho từng vùng hoặc trạng thái được phân tách bằng dấu phẩy.",
+          "hysteresis": "Độ trễ là gì? Độ trễ ngăn cản việc bật/tắt nhanh khi một giá trị dao động ngay trên một ranh giới. Ví dụ: Giới hạn 20°C với độ trễ 0,5°C BẬT ở 20,5°C và chỉ TẮT khi nhiệt độ giảm xuống dưới 19,5°C.",
+          "hold_time": "Giây, giá trị mới phải ổn định trước khi chuyển đổi (0 = tức thì).",
+          "gradient_threshold": "Ngưỡng tính bằng đơn vị mỗi phút để phát hiện mức tăng đột biến hoặc giảm nhanh."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Vui lòng chọn một thực thể mục tiêu bằng số.",
+      "empty_thresholds": "Vui lòng chỉ định ít nhất một giá trị ngưỡng.",
+      "requires_two_thresholds": "Chế độ Phạm vi Bên trong và Bên ngoài yêu cầu ít nhất hai ngưỡng.",
+      "invalid_thresholds": "Ngưỡng phải là số được phân tách bằng dấu phẩy hoặc ID thực thể hợp lệ.",
+      "empty_labels": "Vui lòng chỉ định nhãn tiểu bang/khu vực."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Tùy chỉnh (xác định ngưỡng và nhãn bên dưới)",
+        "inside_range": "Phạm vi bên trong (Bình thường từ 18 đến 24)",
+        "outside_range": "Phạm vi bên ngoài (Cảnh báo bên ngoài 18 và 24 - Đảo ngược)",
+        "above_limit": "Trên giới hạn (Hoạt động khi >= 25)",
+        "below_limit": "Dưới Giới hạn (Hoạt động khi < 15)",
+        "battery": "Trạng thái pin (Quan trọng <20, Thấp <40, Trung bình <70, Tốt >=70)",
+        "comfort_temp": "Nhiệt độ dễ chịu (Lạnh <18, Dễ chịu <24, Nóng >=24)",
+        "humidity": "Độ ẩm (Khô <30, Tối ưu <60, Ẩm >=60)",
+        "air_quality": "Chất lượng không khí CO2 (Tốt <800, Trung bình <1200, Kém <1800, Nguy cấp >=1800)",
+        "power_standby": "Mức tiêu thụ điện năng (Chế độ chờ <5, Không hoạt động <200, Đang hoạt động >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Vùng nhiều tầng (N ngưỡng ➔ N+1 vùng)",
+        "inside_range": "Phạm vi bên trong (Hoạt động giữa giới hạn dưới và giới hạn trên)",
+        "outside_range": "Phạm vi bên ngoài (Hoạt động bên ngoài giới hạn dưới và trên - Đảo ngược)",
+        "above_limit": "Trên giới hạn (Hoạt động khi >= ngưỡng)",
+        "below_limit": "Dưới Giới hạn (Hoạt động khi < ngưỡng)"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Limit Yardımcısı",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Yardımcısı"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Limit Yardımcısı Oluştur",
+        "description": "Herhangi bir sayısal sensörü niteliksel sınır bölgelerine ayırın, tek veya çift sınırları (iç/dış aralık) değerlendirin, dinamik varlık eşikleri, bekleme süresinin geri tepmesi ve titreşimi ortadan kaldırmak için histerezis ile değerlendirin.",
+        "data": {
+          "name": "İsim",
+          "source_entity": "Sayısal Hedef Varlık",
+          "preset": "Ön Ayar Yapılandırması",
+          "mode": "Çalışma Modu / Davranış",
+          "thresholds": "Eşik Değerleri (virgülle ayrılmış sayılar veya varlık kimlikleri)",
+          "labels": "Eyalet / Bölge Etiketleri (virgülle ayrılmış)",
+          "hysteresis": "Histerezis / Gürültü Tamponu",
+          "hold_time": "Tutma Süresi / Geri Dönme (saniye)",
+          "gradient_threshold": "Kademeli Uyarı Eşiği (isteğe bağlı)",
+          "icon": "Simge (isteğe bağlı)"
+        },
+        "data_description": {
+          "source_entity": "Sayısal bir sensör (örneğin sıcaklık, pil, güç, nem, CO2) veya giriş_numarası yardımcısını seçin.",
+          "preset": "Hızlı bir ön ayar seçin (örn. Pil, Konfor Sıcaklığı, İç/Dış Aralık) veya 'Özel'i seçin.",
+          "mode": "Çalışma davranışı: 'Çok Kademeli Bölgeler', 'Aralık İçi' (sınırların içinde), 'Aralık Dışı' (tersine çevrilmiş davranış: sınırların dışında uyarı verir), 'Sınırın Üstünde' veya 'Sınırın Altında'.",
+          "thresholds": "Dinamik sınırlar için virgülle ayrılmış sayılar veya varlık kimlikleri (ör. '18, 24' veya 'input_number.min_temp, 22.0, sensör.max_temp').",
+          "labels": "Aktif durumların veya bölgelerin virgülle ayrılmış adları (ör. 'iç, dış' veya 'düşük, normal, yüksek, kritik').",
+          "hysteresis": "HİSTEREZ NEDİR? Histerezis, bir değer tam sınırın üzerinde gezindiğinde hızlı açma/kapama kanat çırpmasını önler. Örnek: 0,5°C histerezis ile 20°C'lik bir limit, 20,5°C'de AÇIK konuma gelir ve yalnızca 19,5°C'nin altına düştüğünde KAPALI olur, böylece dalgalanma olmadan temiz anahtarlama sağlanır.",
+          "hold_time": "Minimum saniye değeri, geçiş yapmadan önce sürekli olarak yeni durumda kalmalıdır (0 = anlık). Kısa ölçüm artışlarını filtreler.",
+          "gradient_threshold": "Ölçüm dakikada X birimden daha hızlı yükseldiğinde veya düştüğünde (örn. ani sıcaklık veya güç dalgalanması) bir gradyan uyarısını tetikler."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Lütfen bir ad girin.",
+      "empty_source": "Lütfen sayısal bir hedef varlık seçin.",
+      "empty_thresholds": "Lütfen en az bir eşik değeri belirtin.",
+      "requires_two_thresholds": "İç ve Dış Aralık modları en az iki eşik gerektirir (alt ve üst sınır).",
+      "invalid_thresholds": "Eşikler virgülle ayrılmış sayılar veya geçerli varlık kimlikleri olmalıdır (ör. 18, 24 veya input_number.limit).",
+      "empty_labels": "Lütfen eyalet/bölge etiketlerini belirtin."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Limit Yardımcısını Yapılandırma",
+        "description": "Hedef varlığı, ön ayarı, modu, eşikleri, etiketleri, gecikmeyi, geri dönme süresini veya simgeyi ayarlayın.",
+        "data": {
+          "source_entity": "Sayısal Hedef Varlık",
+          "preset": "Ön Ayar Yapılandırması",
+          "mode": "Çalışma Modu / Davranış",
+          "thresholds": "Eşik Değerleri (virgülle ayrılmış sayılar veya varlık kimlikleri)",
+          "labels": "Eyalet / Bölge Etiketleri (virgülle ayrılmış)",
+          "hysteresis": "Histerezis / Gürültü Tamponu",
+          "hold_time": "Tutma Süresi / Geri Dönme (saniye)",
+          "gradient_threshold": "Kademeli Uyarı Eşiği (isteğe bağlı)",
+          "icon": "Simge (isteğe bağlı)"
+        },
+        "data_description": {
+          "mode": "Çalışma davranışı: 'Çok Kademeli Bölgeler', 'İç Menzil', 'Dış Menzil' (tersine çevrilmiş), 'Sınırın Üstünde' veya 'Sınırın Altında'.",
+          "thresholds": "Virgülle ayrılmış sayılar veya varlık kimlikleri (ör. '18, 24' veya 'input_number.min_temp, 25.0').",
+          "labels": "Her bölge veya eyaletin virgülle ayrılmış adları.",
+          "hysteresis": "HİSTEREZ NEDİR? Histerezis, bir değer tam sınırın üzerinde gezindiğinde hızlı açma/kapama kanat çırpmasını önler. Örnek: 0,5°C histerezis ile 20°C'lik bir limit, 20,5°C'de AÇIK duruma gelir ve yalnızca 19,5°C'nin altına düştüğünde KAPALI olur.",
+          "hold_time": "Yeni bir değerin geçişten önce saniyeler içinde sabit kalması gerekir (0 = anlık).",
+          "gradient_threshold": "Hızlı ani yükselişleri veya düşüşleri tespit etmek için dakika başına birim cinsinden eşik."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Lütfen sayısal bir hedef varlık seçin.",
+      "empty_thresholds": "Lütfen en az bir eşik değeri belirtin.",
+      "requires_two_thresholds": "İç ve Dış Menzil modları en az iki eşik gerektirir.",
+      "invalid_thresholds": "Eşikler virgülle ayrılmış sayılar veya geçerli varlık kimlikleri olmalıdır.",
+      "empty_labels": "Lütfen eyalet/bölge etiketlerini belirtin."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Özel (eşikleri ve etiketleri aşağıda tanımlayın)",
+        "inside_range": "İç Aralık (18 ila 24 arası Normal)",
+        "outside_range": "Menzil Dışında (18 ve 24 dışında Uyarı - Tersine çevrilmiş)",
+        "above_limit": "Limit Üstü (>= 25 olduğunda aktif)",
+        "below_limit": "Limitin Altında (<15 olduğunda aktif)",
+        "battery": "Pil Durumu (Kritik <20, Düşük <40, Orta <70, İyi >=70)",
+        "comfort_temp": "Konfor Sıcaklığı (Soğuk <18, Rahat <24, Sıcak >=24)",
+        "humidity": "Nem (Kuru <30, Optimum <60, Nemli >=60)",
+        "air_quality": "Hava Kalitesi CO2 (İyi <800, Orta <1200, Kötü <1800, Kritik >=1800)",
+        "power_standby": "Güç Tüketimi (Beklemede <5, Boşta <200, Etkin >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Çok Katmanlı Bölgeler (N eşik ➔ N+1 bölge)",
+        "inside_range": "İç Aralık (Alt ve üst sınır arasında aktif)",
+        "outside_range": "Dış Menzil (Alt ve üst sınırın dışında aktif - Tersine çevrilmiş)",
+        "above_limit": "Limit Üstü (>= eşik olduğunda etkindir)",
+        "below_limit": "Limitin Altında (Eşik < olduğunda etkindir)"
+      }
+    }
+  }
+}

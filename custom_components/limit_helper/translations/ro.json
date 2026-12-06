@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Creați Limit Helper",
+        "description": "Clasificați orice senzor numeric în zone de limită calitative, evaluați limite simple sau duble (în interiorul / în afara intervalului), cu praguri dinamice ale entităților, depășirea timpului de reținere și histerezis pentru a elimina fluctuația.",
+        "data": {
+          "name": "Nume",
+          "source_entity": "Entitate țintă numerică",
+          "preset": "Configurație prestabilită",
+          "mode": "Mod de operare / Comportament",
+          "thresholds": "Valori de prag (numere separate prin virgulă sau ID-uri de entitate)",
+          "labels": "Etichete de stat/zonă (separate prin virgulă)",
+          "hysteresis": "Histerezis / Buffer de zgomot",
+          "hold_time": "Timp de menținere / Debounce (secunde)",
+          "gradient_threshold": "Pragul de alertă de gradient (opțional)",
+          "icon": "Pictogramă (opțional)"
+        },
+        "data_description": {
+          "source_entity": "Selectați un senzor numeric (de exemplu, temperatură, baterie, putere, umiditate, CO2) sau ajutor de intrare_număr.",
+          "preset": "Selectați o presetare rapidă (de exemplu, baterie, temperatură de confort, interval interior/exterior) sau alegeți „Personalizat”.",
+          "mode": "Comportament de operare: „Zone cu mai multe niveluri”, „În interiorul intervalului” (în limite), „În afara intervalului” (comportamentul inversat: alerte în afara limitelor), „Depeste limită” sau „Sub limită”.",
+          "thresholds": "Numere separate prin virgulă sau ID-uri de entitate (de exemplu, „18, 24” sau „input_number.min_temp, 22.0, sensor.max_temp”) pentru limitele dinamice.",
+          "labels": "Nume pentru stări sau zone active separate prin virgule (de exemplu, „în interior, în exterior” sau „scăzut, normal, ridicat, critic”).",
+          "hysteresis": "CE ESTE HISTEREZA? Histerezisul previne pornirea/oprirea rapidă atunci când o valoare plutește chiar pe o limită. Exemplu: O limită de 20°C cu histerezis de 0,5°C se pornește la 20,5°C și se oprește doar odată ce scade sub 19,5°C, asigurând o comutare curată, fără a flutura.",
+          "hold_time": "Minimum secunde, valoarea trebuie să rămână continuu în noua stare înainte de comutare (0 = instant). Filtrează vârfurile scurte de măsurare.",
+          "gradient_threshold": "Declanșează o alertă de gradient atunci când măsurarea crește sau scade mai repede de X unități pe minut (de exemplu, temperatură bruscă sau supratensiune)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Vă rugăm să furnizați un nume.",
+      "empty_source": "Vă rugăm să selectați o entitate țintă numerică.",
+      "empty_thresholds": "Vă rugăm să specificați cel puțin o valoare de prag.",
+      "requires_two_thresholds": "Modurile Inside și Outside Range necesită cel puțin două praguri (limită inferioară și superioară).",
+      "invalid_thresholds": "Pragurile trebuie să fie numere separate prin virgulă sau ID-uri de entități valide (de exemplu, 18, 24 sau input_number.limit).",
+      "empty_labels": "Vă rugăm să specificați etichetele de stat/zonă."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurați Limit Helper",
+        "description": "Ajustați entitatea țintă, presetarea, modul, pragurile, etichetele, histerezisul, timpul de reținere a respingerii sau pictograma.",
+        "data": {
+          "source_entity": "Entitate țintă numerică",
+          "preset": "Configurație prestabilită",
+          "mode": "Mod de operare / Comportament",
+          "thresholds": "Valori de prag (numere separate prin virgulă sau ID-uri de entitate)",
+          "labels": "Etichete de stat/zonă (separate prin virgulă)",
+          "hysteresis": "Histerezis / Buffer de zgomot",
+          "hold_time": "Timp de menținere / Debounce (secunde)",
+          "gradient_threshold": "Pragul de alertă de gradient (opțional)",
+          "icon": "Pictogramă (opțional)"
+        },
+        "data_description": {
+          "mode": "Comportament de operare: „Zone cu mai multe niveluri”, „În interiorul intervalului”, „În afara intervalului” (inversat), „Depeste limită” sau „Sub limită”.",
+          "thresholds": "Numere separate prin virgulă sau ID-uri de entitate (de exemplu, „18, 24” sau „input_number.min_temp, 25.0”).",
+          "labels": "Nume pentru fiecare zonă sau stat, separate prin virgulă.",
+          "hysteresis": "CE ESTE HISTEREZA? Histerezisul previne pornirea/oprirea rapidă atunci când o valoare plutește chiar pe o limită. Exemplu: O limită de 20°C cu histerezis de 0,5°C se pornește la 20,5°C și se oprește doar odată ce scade sub 19,5°C.",
+          "hold_time": "Câteva secunde, o nouă valoare trebuie să rămână stabilă înainte de a comuta (0 = instant).",
+          "gradient_threshold": "Prag în unități pe minut pentru a detecta vârfuri sau scăderi rapide."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Vă rugăm să selectați o entitate țintă numerică.",
+      "empty_thresholds": "Vă rugăm să specificați cel puțin o valoare de prag.",
+      "requires_two_thresholds": "Modurile Inside and Outside Range necesită cel puțin două praguri.",
+      "invalid_thresholds": "Pragurile trebuie să fie numere separate prin virgulă sau ID-uri de entități valide.",
+      "empty_labels": "Vă rugăm să specificați etichetele de stat/zonă."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Personalizat (definiți mai jos pragurile și etichetele)",
+        "inside_range": "Intervalul interior (normal între 18 și 24)",
+        "outside_range": "În afara razei (alertă în afara 18 și 24 - inversată)",
+        "above_limit": "Peste limită (activ când >= 25)",
+        "below_limit": "Sub limită (activ când < 15)",
+        "battery": "Stare baterie (critică <20, scăzută <40, medie <70, bună >=70)",
+        "comfort_temp": "Temperatura de confort (rece <18, confortabil <24, fierbinte >=24)",
+        "humidity": "Umiditate (Uscat <30, Optimal <60, Umed >=60)",
+        "air_quality": "Calitatea aerului CO2 (bună <800, moderată <1200, slabă <1800, critică >=1800)",
+        "power_standby": "Consum de energie (Standby <5, Idle <200, Active >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Zone cu mai multe niveluri (N praguri ➔ N+1 zone)",
+        "inside_range": "În interiorul intervalului (activ între limita inferioară și superioară)",
+        "outside_range": "În afara intervalului (Activ în afara limitelor inferioare și superioare - inversată)",
+        "above_limit": "Peste limită (activ când >= prag)",
+        "below_limit": "Sub limită (activ când < prag)"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "title": "限制助手",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "限制助手"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "建立限制助手",
+        "description": "將任何數位感測器分類到定性限制區域，評估單邊界或雙邊界（內部/外部範圍），並使用動態實體閾值、保持時間去抖動和滯後來消除抖動。",
+        "data": {
+          "name": "名稱",
+          "source_entity": "數位目標實體",
+          "preset": "預設配置",
+          "mode": "操作模式/行為",
+          "thresholds": "閾值（逗號分隔的數字或實體 ID）",
+          "labels": "州/地區標籤（以逗號分隔）",
+          "hysteresis": "遲滯/噪音緩衝器",
+          "hold_time": "保持時間/去抖（秒）",
+          "gradient_threshold": "梯度警報閾值（可選）",
+          "icon": "圖示（可選）"
+        },
+        "data_description": {
+          "source_entity": "選擇數位感測器（例如溫度、電池、功率、濕度、CO2）或 input_number 幫助程式。",
+          "preset": "選擇快速預設（例如電池、舒適溫度、內部/外部範圍）或選擇「自訂」。",
+          "mode": "操作行為：「多層區域」、「範圍內」（邊界內）、「範圍外」（反向行為：邊界外警報）、「高於限制」或「低於限制」。",
+          "thresholds": "用於動態限制的逗號分隔數字或實體 ID（例如「18, 24」或「input_number.min_temp, 22.0,sensor.max_temp」）。",
+          "labels": "以逗號分隔的活動狀態或區域的名稱（例如「內部、外部」或「低、正常、高、臨界」）。",
+          "hysteresis": "什麼是遲滯？當數值懸停在邊界上時，遲滯可防止快速開/關擺動。範例：具有 0.5°C 遲滯的 20°C 限值在 20.5°C 時開啟，只有在低於 19.5°C 時才關閉，確保乾淨切換而不會出現抖動。",
+          "hold_time": "切換前該值必須持續保持在新狀態的最短秒數（0 = 即時）。濾除短測量尖峰。",
+          "gradient_threshold": "當測量值上升或下降速度超過每分鐘 X 單位時（例如突然的溫度或功率突波），觸發梯度警報。"
+        }
+      }
+    },
+    "error": {
+      "empty_name": "請提供姓名。",
+      "empty_source": "請選擇一個數字目標實體。",
+      "empty_thresholds": "請指定至少一個閾值。",
+      "requires_two_thresholds": "內部和外部範圍模式需要至少兩個閾值（下限和上限）。",
+      "invalid_thresholds": "閾值必須是逗號分隔的數字或有效的實體 ID（例如 18、24 或 input_number.limit）。",
+      "empty_labels": "請指定州/地區標籤。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "配置限制助手",
+        "description": "調整目標實體、預設、模式、閾值、標籤、遲滯、去抖動保持時間或圖示。",
+        "data": {
+          "source_entity": "數位目標實體",
+          "preset": "預設配置",
+          "mode": "操作模式/行為",
+          "thresholds": "閾值（逗號分隔的數字或實體 ID）",
+          "labels": "州/地區標籤（以逗號分隔）",
+          "hysteresis": "遲滯/噪音緩衝器",
+          "hold_time": "保持時間/去抖（秒）",
+          "gradient_threshold": "梯度警報閾值（可選）",
+          "icon": "圖示（可選）"
+        },
+        "data_description": {
+          "mode": "操作行為：「多層區域」、「範圍內」、「範圍外」（倒置）、「高於限制」或「低於限制」。",
+          "thresholds": "以逗號分隔的數字或實體 ID（例如「18, 24」或「input_number.min_temp, 25.0」）。",
+          "labels": "每個區域或州的名稱以逗號分隔。",
+          "hysteresis": "什麼是遲滯？當數值懸停在邊界上時，遲滯可防止快速開/關擺動。範例：具有 0.5°C 遲滯的 20°C 限值在 20.5°C 時開啟，只有在低於 19.5°C 時才關閉。",
+          "hold_time": "切換前新值必須保持穩定的秒數（0 = 即時）。",
+          "gradient_threshold": "用於檢測快速峰值或下降的閾值（以每分鐘為單位）。"
+        }
+      }
+    },
+    "error": {
+      "empty_source": "請選擇一個數字目標實體。",
+      "empty_thresholds": "請指定至少一個閾值。",
+      "requires_two_thresholds": "範圍內和範圍外模式至少需要兩個閾值。",
+      "invalid_thresholds": "閾值必須是逗號分隔的數字或有效的實體 ID。",
+      "empty_labels": "請指定州/地區標籤。"
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "自訂（定義下面的閾值和標籤）",
+        "inside_range": "範圍內（18 到 24 之間的正常值）",
+        "outside_range": "超出範圍（18 和 24 之外的警報 - 倒置）",
+        "above_limit": "高於限制（>= 25 時啟動）",
+        "below_limit": "低於限制（< 15 時有效）",
+        "battery": "電池狀態（嚴重 <20、低 <40、中 <70、良好 >=70）",
+        "comfort_temp": "舒適溫度（冷<18，舒適<24，熱>=24）",
+        "humidity": "濕度（乾燥 <30，最佳 <60，濕度 >=60）",
+        "air_quality": "空氣品質 CO2（良好 <800、中 <1200、較差 <1800、嚴重 >=1800）",
+        "power_standby": "功耗（待機 <5、空閒 <200、活動 >=200）"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "多層區域（N 個閾值 ➔ N+1 個區域）",
+        "inside_range": "範圍內（在下限和上限之間有效）",
+        "outside_range": "範圍外（有效外部下限和上限 - 反轉）",
+        "above_limit": "高於限制（當 >= 閾值時激活）",
+        "below_limit": "低於限制（< 閾值時激活）"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Aiutante dei limiti",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Aiutante dei limiti"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Crea un assistente per i limiti",
+        "description": "Categorizza qualsiasi sensore numerico in zone limite qualitative, valuta limiti singoli o doppi (interno/esterno dell'intervallo), con soglie di entità dinamiche, tempo di attesa antirimbalzo e isteresi per eliminare il jitter.",
+        "data": {
+          "name": "Nome",
+          "source_entity": "Entità target numerica",
+          "preset": "Configurazione preimpostata",
+          "mode": "Modalità operativa/comportamento",
+          "thresholds": "Valori di soglia (numeri separati da virgole o ID entità)",
+          "labels": "Etichette stato/zona (separate da virgole)",
+          "hysteresis": "Isteresi/Buffer rumore",
+          "hold_time": "Tempo di attesa/Debounce (secondi)",
+          "gradient_threshold": "Soglia di avviso gradiente (opzionale)",
+          "icon": "Icona (facoltativa)"
+        },
+        "data_description": {
+          "source_entity": "Seleziona un sensore numerico (ad esempio temperatura, batteria, alimentazione, umidità, CO2) o un helper input_number.",
+          "preset": "Seleziona una preimpostazione rapida (ad esempio Batteria, Temp. Comfort, Intervallo interno/esterno) o scegli \"Personalizzato\".",
+          "mode": "Comportamento operativo: \"Zone multilivello\", \"Interno intervallo\" (entro i limiti), \"Fuori intervallo\" (il comportamento invertito: avvisi fuori dai limiti), \"Sopra il limite\" o \"Sotto il limite\".",
+          "thresholds": "Numeri separati da virgole o ID entità (ad esempio \"18, 24\" o \"input_number.min_temp, 22.0, sensor.max_temp\") per limiti dinamici.",
+          "labels": "Nomi per stati o zone attivi separati da virgole (ad esempio \"interno, esterno\" o \"basso, normale, alto, critico\").",
+          "hysteresis": "CHE COS'È L'ISTERESI? L'isteresi impedisce un rapido sbattimento di accensione/spegnimento quando un valore si trova proprio su un confine. Esempio: un limite di 20°C con isteresi di 0,5°C si attiva a 20,5°C e si disattiva solo quando si scende al di sotto di 19,5°C, garantendo una commutazione pulita senza sfarfallio.",
+          "hold_time": "Secondi minimi in cui il valore deve rimanere continuamente nel nuovo stato prima della commutazione (0 = istante). Filtra i picchi di misurazione brevi.",
+          "gradient_threshold": "Attiva un avviso di gradiente quando la misurazione aumenta o diminuisce più velocemente di X unità al minuto (ad esempio temperatura improvvisa o sbalzo di tensione)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Si prega di fornire un nome.",
+      "empty_source": "Seleziona un'entità di destinazione numerica.",
+      "empty_thresholds": "Specificare almeno un valore di soglia.",
+      "requires_two_thresholds": "Le modalità Inside e Outside Range richiedono almeno due soglie (limite inferiore e superiore).",
+      "invalid_thresholds": "Le soglie devono essere numeri separati da virgole o ID entità validi (ad esempio 18, 24 o input_number.limit).",
+      "empty_labels": "Specificare le etichette di stato/zona."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configura l'assistente per i limiti",
+        "description": "Regola l'entità target, la preimpostazione, la modalità, le soglie, le etichette, l'isteresi, il tempo di attesa antirimbalzo o l'icona.",
+        "data": {
+          "source_entity": "Entità target numerica",
+          "preset": "Configurazione preimpostata",
+          "mode": "Modalità operativa/comportamento",
+          "thresholds": "Valori di soglia (numeri separati da virgole o ID entità)",
+          "labels": "Etichette stato/zona (separate da virgole)",
+          "hysteresis": "Isteresi/Buffer rumore",
+          "hold_time": "Tempo di attesa/Debounce (secondi)",
+          "gradient_threshold": "Soglia di avviso gradiente (opzionale)",
+          "icon": "Icona (facoltativa)"
+        },
+        "data_description": {
+          "mode": "Comportamento operativo: 'Zone multilivello', 'Interno intervallo', 'Fuori intervallo' (invertito), 'Sopra il limite' o 'Sotto il limite'.",
+          "thresholds": "Numeri o ID entità separati da virgole (ad esempio \"18, 24\" o \"input_number.min_temp, 25.0\").",
+          "labels": "Nomi per ciascuna zona o stato separati da virgola.",
+          "hysteresis": "CHE COS'È L'ISTERESI? L'isteresi impedisce un rapido sbattimento di accensione/spegnimento quando un valore si trova proprio su un confine. Esempio: un limite di 20°C con isteresi di 0,5°C si attiva a 20,5°C e si disattiva solo quando si scende al di sotto di 19,5°C.",
+          "hold_time": "Secondi in cui un nuovo valore deve rimanere stabile prima della commutazione (0 = istante).",
+          "gradient_threshold": "Soglia in unità al minuto per rilevare picchi o cali rapidi."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Seleziona un'entità di destinazione numerica.",
+      "empty_thresholds": "Specificare almeno un valore di soglia.",
+      "requires_two_thresholds": "Le modalità Inside e Outside Range richiedono almeno due soglie.",
+      "invalid_thresholds": "Le soglie devono essere numeri separati da virgole o ID entità validi.",
+      "empty_labels": "Specificare le etichette di stato/zona."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Personalizzato (definisci soglie ed etichette di seguito)",
+        "inside_range": "Intervallo interno (normale tra 18 e 24)",
+        "outside_range": "Fuori portata (Allarme fuori 18 e 24 - Invertito)",
+        "above_limit": "Sopra limite (attivo quando >= 25)",
+        "below_limit": "Sotto il limite (attivo quando < 15)",
+        "battery": "Stato della batteria (critico <20, basso <40, medio <70, buono >=70)",
+        "comfort_temp": "Temperatura di comfort (Freddo <18, Confortevole <24, Caldo >=24)",
+        "humidity": "Umidità (secco <30, ottimale <60, umido >=60)",
+        "air_quality": "Qualità dell'aria CO2 (buona <800, moderata <1200, scarsa <1800, critica >=1800)",
+        "power_standby": "Consumo energetico (standby <5, inattivo <200, attivo >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Zone Multi-Livello (N soglie ➔ N+1 zone)",
+        "inside_range": "Intervallo interno (attivo tra limite inferiore e superiore)",
+        "outside_range": "Fuori intervallo (attivo al di fuori dei limiti inferiore e superiore - Invertito)",
+        "above_limit": "Sopra limite (attivo quando >= soglia)",
+        "below_limit": "Sotto il limite (attivo quando < soglia)"
+      }
+    }
+  }
+}

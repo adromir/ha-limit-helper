@@ -1,0 +1,107 @@
+{
+  "title": "Limiga Helpanto",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limiga Helpanto"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Krei Limit Helper",
+        "description": "Klasifiku iun ajn numeran sensilon en kvalitajn limzonojn, taksu unuopajn aŭ duoblajn limojn (interne/eksteran intervalon), kun dinamikaj entaj sojloj, tenu tempon de resaltado kaj histerezo por forigi tremiĝon.",
+        "data": {
+          "name": "Nomo",
+          "source_entity": "Nombra Celo-Entaĵo",
+          "preset": "Antaŭdifinita Agordo",
+          "mode": "Funkcia Reĝimo / Konduto",
+          "thresholds": "Sojlaj Valoroj (komo-separitaj nombroj aŭ entaj identigiloj)",
+          "labels": "Ŝtataj/Zonaj Etikedoj (komo-separataj)",
+          "hysteresis": "Histerezo / Brua Bufro",
+          "hold_time": "Teni Tempon / Malaltigi (sekundoj)",
+          "gradient_threshold": "Gradienta Avert-Sojlo (laŭvola)",
+          "icon": "Ikono (laŭvola)"
+        },
+        "data_description": {
+          "source_entity": "Elektu numeran sentilon (ekz. temperaturon, baterion, potencon, humidecon, CO2) aŭ helpanton de enigo_numero.",
+          "preset": "Elektu rapidan antaŭgordilon (ekz. Baterio, Komforto Temp, Ene/Ekster Gamo) aŭ elektu 'Personadan'.",
+          "mode": "Funkcia konduto: 'Multi-Tier Zones', 'Inside Range' (en saltegoj), 'Outside Range' (la inversa konduto: alarmoj ekster limoj), 'Above Limit', aŭ 'Below Limit'.",
+          "thresholds": "Komo-separataj nombroj aŭ entaj identigiloj (ekz. '18, 24' aŭ 'input_number.min_temp, 22.0, sensor.max_temp') por dinamikaj limoj.",
+          "labels": "Nomoj por aktivaj ŝtatoj aŭ zonoj apartigitaj per komoj (ekz. 'interne, ekster' aŭ 'malalta, normala, alta, kritika').",
+          "hysteresis": "KIO ESTAS HISTEREZO? Histerezo malhelpas rapidan ŝaltadon/malŝaltadon kiam valoro ŝvebas ĝuste sur limo. Ekzemplo: Limo de 20 °C kun 0,5 °C histerezo ŝaltiĝas je 20,5 °C kaj nur malŝaltas unufoje falante sub 19,5 °C, certigante puran ŝaltadon sen flirtado.",
+          "hold_time": "Minimumaj sekundoj la valoro devas senĉese resti en la nova stato antaŭ ŝanĝi (0 = tuj). Filtrigas mallongajn mezurpikojn.",
+          "gradient_threshold": "Ekigas gradientatenton kiam la mezurado pliiĝas aŭ falas pli rapide ol X-unuoj je minuto (ekz. subita temperaturo aŭ potenca kresko)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Bonvolu doni nomon.",
+      "empty_source": "Bonvolu elekti nombran celan enton.",
+      "empty_thresholds": "Bonvolu specifi almenaŭ unu sojlan valoron.",
+      "requires_two_thresholds": "Ene kaj Ekster Intervalo-reĝimoj postulas almenaŭ du sojlojn (malsupra kaj supra limo).",
+      "invalid_thresholds": "Sojloj devas esti komo-separataj nombroj aŭ validaj entaj identigiloj (ekz. 18, 24 aŭ input_number.limit).",
+      "empty_labels": "Bonvolu specifi ŝtatajn/zonajn etikedojn."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Agordi Limit Helper",
+        "description": "Alĝustigu celan enton, antaŭdifinitan, reĝimon, sojlojn, etikedojn, histerezon, malsubtenan tempon aŭ ikonon.",
+        "data": {
+          "source_entity": "Nombra Celo-Entaĵo",
+          "preset": "Antaŭdifinita Agordo",
+          "mode": "Funkcia Reĝimo / Konduto",
+          "thresholds": "Sojlaj Valoroj (komo-separitaj nombroj aŭ entaj identigiloj)",
+          "labels": "Ŝtataj/Zonaj Etikedoj (komo-separataj)",
+          "hysteresis": "Histerezo / Brua Bufro",
+          "hold_time": "Teni Tempon / Malaltigi (sekundoj)",
+          "gradient_threshold": "Gradienta Avert-Sojlo (laŭvola)",
+          "icon": "Ikono (laŭvola)"
+        },
+        "data_description": {
+          "mode": "Funkcia konduto: 'Multi-Tier Zones', 'Inside Range', 'Outside Range' (inversa), 'Super Limo', aŭ 'Sub Limo'.",
+          "thresholds": "Komo-separataj nombroj aŭ entaj identigiloj (ekz. '18, 24' aŭ 'input_number.min_temp, 25.0').",
+          "labels": "Nomoj por ĉiu zono aŭ ŝtato apartigitaj per komo.",
+          "hysteresis": "KIO ESTAS HISTEREZO? Histerezo malhelpas rapidan ŝaltadon/malŝaltadon kiam valoro ŝvebas ĝuste sur limo. Ekzemplo: Limo de 20 °C kun 0,5 °C histerezo ŝaltiĝas je 20,5 °C kaj nur malŝaltas unufoje falante sub 19,5 °C.",
+          "hold_time": "Sekundojn nova valoro devas resti stabila antaŭ ŝanĝi (0 = tuj).",
+          "gradient_threshold": "Sojlo en unuoj por minuto por detekti rapidajn pikilojn aŭ gutojn."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Bonvolu elekti nombran celan enton.",
+      "empty_thresholds": "Bonvolu specifi almenaŭ unu sojlan valoron.",
+      "requires_two_thresholds": "Ene kaj Ekster Intervalo-reĝimoj postulas almenaŭ du sojlojn.",
+      "invalid_thresholds": "Sojloj devas esti komo-separataj nombroj aŭ validaj entaj identigiloj.",
+      "empty_labels": "Bonvolu specifi ŝtatajn/zonajn etikedojn."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Propra (difinu sojlojn kaj etikedojn sube)",
+        "inside_range": "Ene de Intervalo (Normala inter 18 kaj 24)",
+        "outside_range": "Ekster Intervalo (Averto ekster 18 kaj 24 - Inversa)",
+        "above_limit": "Super Limo (Aktiva kiam >= 25)",
+        "below_limit": "Sub Limo (Aktiva kiam < 15)",
+        "battery": "Bateria Statuso (Kritika <20, Malalta <40, Meza <70, Bona >=70)",
+        "comfort_temp": "Komforta Temperaturo (Malvarma <18, Komforta <24, Varma >=24)",
+        "humidity": "Humideco (Seka <30, Optimuma <60, Humida >=60)",
+        "air_quality": "Aera Kvalito CO2 (Bona <800, Modera <1200, Malbona <1800, Kritika >=1800)",
+        "power_standby": "Elektrokonsumo (Vendemo <5, Neaktiva <200, Aktiva >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Plurnivelaj Zonoj (N sojloj ➔ N+1 zonoj)",
+        "inside_range": "Ene de Intervalo (Aktiva inter malsupra kaj supra limo)",
+        "outside_range": "Ekster Intervalo (Aktiva ekster malsupra kaj supra limo - Inversa)",
+        "above_limit": "Super Limo (Aktiva kiam >= sojlo)",
+        "below_limit": "Sub Limo (Aktiva kiam < sojlo)"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Ribų pagalbininkas",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Ribų pagalbininkas"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sukurkite limito pagalbininką",
+        "description": "Suskirstykite bet kurį skaitmeninį jutiklį į kokybines ribines zonas, įvertinkite vienkartines arba dvigubas ribas (diapazono viduje / išorėje), naudodami dinaminių objektų slenksčius, palaikymo laiko atmetimą ir histerezę, kad pašalintumėte virpesį.",
+        "data": {
+          "name": "Vardas",
+          "source_entity": "Skaitinis tikslinis objektas",
+          "preset": "Iš anksto nustatyta konfigūracija",
+          "mode": "Veikimo režimas / elgsena",
+          "thresholds": "Slenkstinės reikšmės (kableliais atskirti skaičiai arba subjekto ID)",
+          "labels": "Būsenos / zonos etiketės (atskirtos kableliais)",
+          "hysteresis": "Histerezė / triukšmo buferis",
+          "hold_time": "Sulaikymo laikas / atmetimas (sekundėmis)",
+          "gradient_threshold": "Gradiento įspėjimo slenkstis (neprivaloma)",
+          "icon": "Piktograma (neprivaloma)"
+        },
+        "data_description": {
+          "source_entity": "Pasirinkite skaitmeninį jutiklį (pvz., temperatūros, akumuliatoriaus, maitinimo, drėgmės, CO2) arba įvesties_numerio pagalbinę priemonę.",
+          "preset": "Pasirinkite greitą išankstinį nustatymą (pvz., Baterija, Komfortiška temperatūra, Vidinis / Išorinis diapazonas) arba pasirinkite „Pasirinktinis“.",
+          "mode": "Veikimo elgsena: „Kelių pakopų zonos“, „Didelio diapazonas“ (ribose), „Už diapazono ribų“ (apverstas elgesys: įspėjimai už ribų), „Virš ribos“ arba „Žemiau ribos“.",
+          "thresholds": "Kableliais atskirti skaičiai arba objekto ID (pvz., „18, 24“ arba „įvesties_numeris.min_temp., 22.0, jutiklis.max_temp.“) dinaminėms riboms.",
+          "labels": "Aktyvių būsenų arba zonų pavadinimai, atskirti kableliais (pvz., „viduje, išorėje“ arba „žemas, normalus, aukštas, kritinis“).",
+          "hysteresis": "KAS YRA HITEREZĖ? Histerezė apsaugo nuo greito įjungimo / išjungimo, kai reikšmė svyruoja tiesiai ant ribos. Pavyzdys: 20 °C riba su 0,5 °C histereze įsijungia esant 20,5 °C temperatūrai ir IŠJUNGIA tik tada, kai temperatūra nukrenta žemiau 19,5 °C, užtikrinant švarų perjungimą be virpėjimo.",
+          "hold_time": "Mažiausias sekundes vertė turi nuolat išlikti naujoje būsenoje prieš perjungiant (0 = momentinė). Filtruoja trumpus matavimo smaigalius.",
+          "gradient_threshold": "Suaktyvina gradiento įspėjimą, kai matavimas pakyla arba krenta greičiau nei X vienetų per minutę (pvz., staigaus temperatūros ar galios padidėjimo)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Pateikite vardą.",
+      "empty_source": "Pasirinkite skaitinį tikslinį objektą.",
+      "empty_thresholds": "Nurodykite bent vieną slenkstinę vertę.",
+      "requires_two_thresholds": "Vidinio ir išorinio diapazono režimams reikia bent dviejų slenksčių (apatinės ir viršutinės ribos).",
+      "invalid_thresholds": "Slenksčiai turi būti kableliais atskirti skaičiai arba galiojantys subjekto ID (pvz., 18, 24 arba input_number.limit).",
+      "empty_labels": "Nurodykite valstijos / zonos etiketes."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigūruoti apribojimų pagalbininką",
+        "description": "Koreguokite tikslinį objektą, išankstinį nustatymą, režimą, slenksčius, etiketes, histerezę, atmetimo sulaikymo laiką arba piktogramą.",
+        "data": {
+          "source_entity": "Skaitinis tikslinis objektas",
+          "preset": "Iš anksto nustatyta konfigūracija",
+          "mode": "Veikimo režimas / elgsena",
+          "thresholds": "Slenkstinės reikšmės (kableliais atskirti skaičiai arba subjekto ID)",
+          "labels": "Būsenos / zonos etiketės (atskirtos kableliais)",
+          "hysteresis": "Histerezė / triukšmo buferis",
+          "hold_time": "Sulaikymo laikas / atmetimas (sekundėmis)",
+          "gradient_threshold": "Gradiento įspėjimo slenkstis (neprivaloma)",
+          "icon": "Piktograma (neprivaloma)"
+        },
+        "data_description": {
+          "mode": "Veikimo elgsena: „Kelių pakopų zonos“, „Inside diapazonas“, „Už diapazono ribų“ (apverstas), „Aukščiau ribos“ arba „Žemiau ribos“.",
+          "thresholds": "Kableliais atskirti skaičiai arba objekto ID (pvz., „18, 24“ arba „įvesties_numeris.min_temp., 25,0“).",
+          "labels": "Kiekvienos zonos ar valstybės pavadinimai atskirti kableliais.",
+          "hysteresis": "KAS YRA HITEREZĖ? Histerezė apsaugo nuo greito įjungimo / išjungimo, kai reikšmė svyruoja tiesiai ant ribos. Pavyzdys: 20°C riba su 0,5°C histereze įsijungia esant 20,5°C temperatūrai ir IŠJUNGIA tik tada, kai temperatūra nukrenta žemiau 19,5°C.",
+          "hold_time": "Sekundėmis nauja vertė turi išlikti stabili prieš perjungiant (0 = momentinė).",
+          "gradient_threshold": "Slenkstis vienetais per minutę, kad būtų galima aptikti greitus šuolius ar kritimus."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Pasirinkite skaitinį tikslinį objektą.",
+      "empty_thresholds": "Nurodykite bent vieną slenkstinę vertę.",
+      "requires_two_thresholds": "Vidinio ir išorinio diapazono režimams reikia bent dviejų slenksčių.",
+      "invalid_thresholds": "Slenksčiai turi būti kableliais atskirti skaičiai arba galiojantys subjekto ID.",
+      "empty_labels": "Nurodykite valstijos / zonos etiketes."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Tinkintas (toliau apibrėžkite slenksčius ir etiketes)",
+        "inside_range": "Vidinis diapazonas (normalus nuo 18 iki 24)",
+        "outside_range": "Už diapazono ribų (perspėjimas už 18 ir 24 ribų – apverstas)",
+        "above_limit": "Virš ribos (aktyvus, kai >= 25)",
+        "below_limit": "Žemiau ribos (aktyvus, kai < 15)",
+        "battery": "Akumuliatoriaus būsena (kritinis <20, žemas <40, vidutinis <70, geras >=70)",
+        "comfort_temp": "Komfortiška temperatūra (šalta <18, patogi <24, karšta >=24)",
+        "humidity": "Drėgmė (sausas <30, optimalus <60, drėgnas >=60)",
+        "air_quality": "Oro kokybė CO2 (gera <800, vidutinė <1200, bloga <1800, kritinė >=1800)",
+        "power_standby": "Energijos suvartojimas (budėjimo režimas <5, tuščiosios eigos <200, aktyvus >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Kelių pakopų zonos (N slenksčiai ➔ N+1 zonos)",
+        "inside_range": "Vidinis diapazonas (aktyvus tarp apatinės ir viršutinės ribos)",
+        "outside_range": "Už diapazono ribų (aktyvus už apatinės ir viršutinės ribos ribų – apverstas)",
+        "above_limit": "Virš ribos (aktyvus, kai >= slenkstis)",
+        "below_limit": "Žemiau ribos (aktyvus, kai < slenkstis)"
+      }
+    }
+  }
+}

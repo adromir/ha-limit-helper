@@ -1,0 +1,107 @@
+{
+  "title": "Cúntóir Teorainn",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Cúntóir Teorainn"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cruthaigh Cúntóir Teorainn",
+        "description": "Déan aon bhraiteoir uimhriúil a chatagóiriú i gcriosanna teorann cáilíochtúla, déan measúnú ar theorainneacha singil nó dúbailte (laistigh/lasmuigh den raon), le tairseacha d'aonáin dhinimiciúla, coinnigh am debouning, agus hysteresis chun deireadh a chur le Giodam.",
+        "data": {
+          "name": "Ainm",
+          "source_entity": "Aonán Sprice Uimhriúil",
+          "preset": "Cumraíocht Réamhshocraithe",
+          "mode": "Mód Oibriúcháin / Iompar",
+          "thresholds": "Luachanna Tairseach (uimhreacha camógscartha nó aitheantais aonáin)",
+          "labels": "Lipéid Stáit / Crios (scartha le camóg)",
+          "hysteresis": "Hysteresis / Maolán Torainn",
+          "hold_time": "Coinnigh Am / Preab (soicindí)",
+          "gradient_threshold": "Tairseach Foláirimh Grádán (roghnach)",
+          "icon": "Deilbhín (roghnach)"
+        },
+        "data_description": {
+          "source_entity": "Roghnaigh braiteoir uimhriúil (m.sh. teocht, cadhnra, cumhacht, taise, CO2) nó cúntóir ionchuir_uimhir.",
+          "preset": "Roghnaigh réamhshocrú tapa (m.sh. Cadhnra, Teocht Chompord, Raon Laistigh/Lasmuigh) nó roghnaigh ‘Custom’.",
+          "mode": "Iompar oibriúcháin: 'Criosanna Ilshraith', 'Raon Laistigh' (i dteorainneacha), 'Raon Lasmuigh' (an t-iompar inbhéartaithe: foláirimh lasmuigh de theorainneacha), 'Thar Teorainn', nó 'Thíos Teorainn'.",
+          "thresholds": "Uimhreacha camógscartha nó aitheantais aonáin (m.sh. '18, 24' nó 'input_number.min_temp, 22.0, sensor.max_temp') le haghaidh teorainneacha dinimiciúla.",
+          "labels": "Ainmneacha do stáit nó criosanna gníomhacha atá scartha le camóga (m.sh. ‘laistigh, lasmuigh’ nó ‘íseal, gnáth, ard, criticiúil’).",
+          "hysteresis": "CAD É HYSTERESIS? Cuireann hysteresis cosc ​​ar bhualadh isteach/as go gasta nuair a bhogann luach díreach ar theorainn. Sampla: Casann teorainn 20°C le hysteresis 0.5°C AIR ag 20.5°C agus ní chasann sé AS ach nuair a thiteann sé faoi 19.5°C, rud a chinntíonn lascadh glan gan sileadh.",
+          "hold_time": "Soicind ar a laghad caithfidh an luach fanacht go leanúnach sa staid nua roimh athrú (0 = toirt). Scagtar spikes tomhais ghearra amach.",
+          "gradient_threshold": "Spreagann sé foláireamh grádáin nuair a ardaíonn nó nuair a thiteann an tomhas níos tapúla ná aonad X in aghaidh an nóiméid (m.sh. ardú tobann teochta nó cumhachta)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Tabhair ainm le do thoil.",
+      "empty_source": "Roghnaigh sprioc-aonán uimhriúil.",
+      "empty_thresholds": "Sonraigh le do thoil luach tairsí amháin ar a laghad.",
+      "requires_two_thresholds": "Teastaíonn dhá thairseach ar a laghad (faoi theorainn íochtair agus uachtair) ar mhodhanna Raon Laistigh agus Lasmuigh.",
+      "invalid_thresholds": "Caithfidh na tairseacha a bheith ina n-uimhreacha camógscartha nó ina n-aitheantais bhailí eintitis (m.sh. 18, 24 nó ionchur_number.limit).",
+      "empty_labels": "Sonraigh lipéid stáit/crios le do thoil."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Cumraigh Cúntóir Teorainn",
+        "description": "Coigeartaigh an sprioc-aonán, réamhshocrú, mód, tairseacha, lipéid, hysteresis, am coinneála deounce, nó deilbhín.",
+        "data": {
+          "source_entity": "Aonán Sprice Uimhriúil",
+          "preset": "Cumraíocht Réamhshocraithe",
+          "mode": "Mód Oibriúcháin / Iompar",
+          "thresholds": "Luachanna Tairseach (uimhreacha camógscartha nó aitheantais aonáin)",
+          "labels": "Lipéid Stáit / Crios (scartha le camóg)",
+          "hysteresis": "Hysteresis / Maolán Torainn",
+          "hold_time": "Coinnigh Am / Preab (soicindí)",
+          "gradient_threshold": "Tairseach Foláirimh Grádán (roghnach)",
+          "icon": "Deilbhín (roghnach)"
+        },
+        "data_description": {
+          "mode": "Iompar oibriúcháin: 'Criosanna Ilshraith', 'Raon Laistigh', 'Raon Lasmuigh' (inbhéartaithe), 'Os cionn Teorainn', nó 'Tíos Teorainn'.",
+          "thresholds": "Uimhreacha camógscartha nó aitheantais aonáin (m.sh. '18, 24' nó 'input_number.min_temp, 25.0').",
+          "labels": "Ainmneacha do gach crios nó stát scartha le camóg.",
+          "hysteresis": "CAD É HYSTERESIS? Cuireann hysteresis cosc ​​ar bhualadh isteach/as go gasta nuair a bhogann luach díreach ar theorainn. Sampla: Casann teorainn 20°C le hysteresis 0.5°C AIR ag 20.5°C agus ní mhúchtar é ach nuair a thiteann sé faoi 19.5°C.",
+          "hold_time": "Soicind caithfidh luach nua fanacht seasmhach roimh athrú (0 = toirt).",
+          "gradient_threshold": "Tairseach in aonaid in aghaidh an nóiméid chun spící nó titeann tapa a bhrath."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Roghnaigh sprioc-aonán uimhriúil.",
+      "empty_thresholds": "Sonraigh le do thoil luach tairsí amháin ar a laghad.",
+      "requires_two_thresholds": "Teastaíonn dhá thairseach ar a laghad le modhanna Raon Laistigh agus Lasmuigh.",
+      "invalid_thresholds": "Caithfidh na tairseacha a bheith ina n-uimhreacha camógscartha nó ina n-aitheantais bhailí eintitis.",
+      "empty_labels": "Sonraigh lipéid stáit/crios le do thoil."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Saincheaptha (sainmhínigh tairseacha & lipéid thíos)",
+        "inside_range": "Raon Laistigh (Gnáth idir 18 agus 24)",
+        "outside_range": "Raon Lasmuigh (Foláireamh lasmuigh de 18 agus 24 - Inbhéartaithe)",
+        "above_limit": "Thar Teorainn (Gníomhach nuair >= 25)",
+        "below_limit": "Faoin Teorainn (Gníomhach nuair < 15)",
+        "battery": "Stádas Ceallraí (Criticiúil <20, Íseal <40, Meánach <70, Go maith>=70)",
+        "comfort_temp": "Teocht Chompord (Fuar <18, Compordach <24, Te >=24)",
+        "humidity": "Taise (Tirim <30, Barrmhaith <60, Taise>=60)",
+        "air_quality": "Cáilíocht Aeir CO2 (Maith <800, Measartha <1200, Go dona <1800, Criticiúil>=1800)",
+        "power_standby": "Tomhaltas Cumhachta (Fuireachas <5, Díomhaoin <200, Gníomhach >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Criosanna Ilshraith (N tairseacha ➔ criosanna N+1)",
+        "inside_range": "Raon Laistigh (Gníomhach idir an teorainn íochtair agus an teorainn uachtarach)",
+        "outside_range": "Raon Lasmuigh (Gníomhach lasmuigh den teorainn íochtair & uachtarach - Inbhéartaithe)",
+        "above_limit": "Thar Teorainn (Gníomhach nuair a >= tairseach)",
+        "below_limit": "Faoin Teorainn (Gníomhach nuair < tairseach)"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Crea un ajudant de límit",
+        "description": "Classifica qualsevol sensor numèric en zones límit qualitatives, avalua límits simples o dobles (dins/fora del rang), amb llindars d'entitats dinàmiques, rebot de temps de retenció i histèresi per eliminar la fluctuació.",
+        "data": {
+          "name": "Nom",
+          "source_entity": "Entitat objectiu numèrica",
+          "preset": "Configuració predeterminada",
+          "mode": "Mode de funcionament / Comportament",
+          "thresholds": "Valors de llindar (números separats per comes o identificadors d'entitat)",
+          "labels": "Etiquetes d'estat/zona (separades per comes)",
+          "hysteresis": "Histèresi / Buffer de soroll",
+          "hold_time": "Temps de retenció/Rebot (segons)",
+          "gradient_threshold": "Llindar d'alerta de degradat (opcional)",
+          "icon": "Icona (opcional)"
+        },
+        "data_description": {
+          "source_entity": "Seleccioneu un sensor numèric (per exemple, temperatura, bateria, potència, humitat, CO2) o l'ajudant d'entrada_número.",
+          "preset": "Seleccioneu una configuració predeterminada ràpida (p. ex., bateria, temperatura de confort, rang interior/exterior) o trieu \"Personalitzat\".",
+          "mode": "Comportament operatiu: \"Zones de diversos nivells\", \"Dins de l'interval\" (en els límits), \"Fora de l'interval\" (el comportament invertit: alertes fora dels límits), \"Per sobre del límit\" o \"Per sota del límit\".",
+          "thresholds": "Números separats per comes o identificadors d'entitat (p. ex., \"18, 24\" o \"input_number.min_temp, 22.0, sensor.max_temp\") per als límits dinàmics.",
+          "labels": "Noms d'estats o zones actius separats per comes (p. ex., \"dins, fora\" o \"baix, normal, alt, crític\").",
+          "hysteresis": "QUÈ ÉS LA HISTÈRESI? La histèresi impedeix l'activació/desactivació ràpida quan un valor es troba just sobre un límit. Exemple: un límit de 20 °C amb una histèresi de 0,5 °C s'activa a 20,5 °C i només s'apaga un cop caigui per sota de 19,5 °C, assegurant un canvi net sense vibracions.",
+          "hold_time": "Uns segons mínims, el valor ha de romandre contínuament en el nou estat abans de canviar (0 = instant). Filtra els pics de mesura curts.",
+          "gradient_threshold": "Activa una alerta de gradient quan la mesura augmenta o baixa més de pressa que X unitats per minut (p. ex., temperatura sobtada o pujada de potència)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Si us plau, proporcioneu un nom.",
+      "empty_source": "Seleccioneu una entitat de destinació numèrica.",
+      "empty_thresholds": "Especifiqueu almenys un valor de llindar.",
+      "requires_two_thresholds": "Els modes dins i fora del rang requereixen almenys dos llindars (límit inferior i superior).",
+      "invalid_thresholds": "Els llindars han de ser números separats per comes o identificadors d'entitat vàlids (p. ex., 18, 24 o input_number.limit).",
+      "empty_labels": "Especifiqueu les etiquetes d'estat/zona."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configura l'ajuda de límit",
+        "description": "Ajusta l'entitat objectiu, el valor predefinit, el mode, els llindars, les etiquetes, la histèresi, el temps de retenció de rebot o la icona.",
+        "data": {
+          "source_entity": "Entitat objectiu numèrica",
+          "preset": "Configuració predeterminada",
+          "mode": "Mode de funcionament / Comportament",
+          "thresholds": "Valors de llindar (números separats per comes o identificadors d'entitat)",
+          "labels": "Etiquetes d'estat/zona (separades per comes)",
+          "hysteresis": "Histèresi / Buffer de soroll",
+          "hold_time": "Temps de retenció/Rebot (segons)",
+          "gradient_threshold": "Llindar d'alerta de degradat (opcional)",
+          "icon": "Icona (opcional)"
+        },
+        "data_description": {
+          "mode": "Comportament de funcionament: \"Zones de diversos nivells\", \"Dins de l'abast\", \"Fora de l'interval\" (invertit), \"Per sobre del límit\" o \"Per sota del límit\".",
+          "thresholds": "Números separats per comes o identificadors d'entitat (p. ex., \"18, 24\" o \"input_number.min_temp, 25.0\").",
+          "labels": "Noms per a cada zona o estat separats per comes.",
+          "hysteresis": "QUÈ ÉS LA HISTÈRESI? La histèresi impedeix l'activació/desactivació ràpida quan un valor es troba just sobre un límit. Exemple: un límit de 20 °C amb una histèresi de 0,5 °C s'activa a 20,5 °C i només s'apaga quan cau per sota de 19,5 °C.",
+          "hold_time": "Uns segons un nou valor ha de romandre estable abans de canviar (0 = instant).",
+          "gradient_threshold": "Llindar en unitats per minut per detectar pics o caigudes ràpides."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Seleccioneu una entitat de destinació numèrica.",
+      "empty_thresholds": "Especifiqueu almenys un valor de llindar.",
+      "requires_two_thresholds": "Els modes dins i fora del rang requereixen almenys dos llindars.",
+      "invalid_thresholds": "Els llindars han de ser números separats per comes o identificadors d'entitat vàlids.",
+      "empty_labels": "Especifiqueu les etiquetes d'estat/zona."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Personalitzat (definiu els llindars i les etiquetes a continuació)",
+        "inside_range": "Dins del rang (normal entre 18 i 24)",
+        "outside_range": "Fora del rang (alerta fora 18 i 24 - invertida)",
+        "above_limit": "Per sobre del límit (actiu quan >= 25)",
+        "below_limit": "Per sota del límit (actiu quan < 15)",
+        "battery": "Estat de la bateria (crític <20, baix <40, mitjà <70, bo >=70)",
+        "comfort_temp": "Temperatura de confort (fred <18, còmode <24, calor >=24)",
+        "humidity": "Humitat (sec <30, òptim <60, humit >=60)",
+        "air_quality": "Qualitat de l'aire CO2 (bona <800, moderada <1200, baixa <1800, crítica >=1800)",
+        "power_standby": "Consum d'energia (mode d'espera <5, inactiu <200, actiu >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Zones de diversos nivells (N llindars ➔ N+1 zones)",
+        "inside_range": "Dins del rang (actiu entre el límit inferior i superior)",
+        "outside_range": "Fora de l'interval (límit exterior i superior actiu - invertit)",
+        "above_limit": "Per sobre del límit (actiu quan >= llindar)",
+        "below_limit": "Per sota del límit (actiu quan < llindar)"
+      }
+    }
+  }
+}

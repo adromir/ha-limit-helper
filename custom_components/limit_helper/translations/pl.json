@@ -1,0 +1,107 @@
+{
+  "title": "Ogranicz pomocnika",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Ogranicz pomocnika"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Utwórz pomocnika limitu",
+        "description": "Kategoryzuj dowolny czujnik numeryczny w jakościowe strefy graniczne, oceniaj pojedyncze lub podwójne granice (wewnątrz/poza zakresem), z dynamicznymi progami obiektów, tłumieniem czasu utrzymywania i histerezą w celu wyeliminowania drgań.",
+        "data": {
+          "name": "Imię",
+          "source_entity": "Numeryczna jednostka docelowa",
+          "preset": "Wstępnie skonfigurowana konfiguracja",
+          "mode": "Tryb pracy/zachowanie",
+          "thresholds": "Wartości progowe (liczby oddzielone przecinkami lub identyfikatory jednostek)",
+          "labels": "Etykiety stanu/strefy (oddzielone przecinkami)",
+          "hysteresis": "Histereza/bufor szumu",
+          "hold_time": "Czas trzymania / Odbicie (sekundy)",
+          "gradient_threshold": "Próg alertu gradientowego (opcjonalnie)",
+          "icon": "Ikona (opcjonalnie)"
+        },
+        "data_description": {
+          "source_entity": "Wybierz czujnik numeryczny (np. temperatura, akumulator, moc, wilgotność, CO2) lub pomocnik input_number.",
+          "preset": "Wybierz szybkie ustawienie wstępne (np. akumulator, temperatura komfortowa, zakres wewnętrzny/zewnętrzny) lub wybierz „Niestandardowy”.",
+          "mode": "Zachowanie operacyjne: „Strefy wielopoziomowe”, „W granicach zakresu” (w granicach), „Poza zakresem” (zachowanie odwrócone: alerty poza granicami), „Powyżej limitu” lub „Poniżej limitu”.",
+          "thresholds": "Liczby oddzielone przecinkami lub identyfikatory jednostek (np. „18, 24” lub „numer_wejściowy.min_temp, 22.0, czujnik.max_temp”) dla limitów dynamicznych.",
+          "labels": "Nazwy aktywnych stanów lub stref oddzielone przecinkami (np. „wewnątrz, na zewnątrz” lub „niski, normalny, wysoki, krytyczny”).",
+          "hysteresis": "CZYM JEST HISTEREZA? Histereza zapobiega szybkiemu włączaniu/wyłączaniu, gdy wartość oscyluje tuż nad granicą. Przykład: Limit 20°C z histerezą 0,5°C włącza się przy 20,5°C i wyłącza dopiero po spadku poniżej 19,5°C, zapewniając czyste przełączanie bez trzepotania.",
+          "hold_time": "Minimalna liczba sekund, wartość musi stale pozostawać w nowym stanie przed przełączeniem (0 = natychmiast). Filtruje krótkie skoki pomiarowe.",
+          "gradient_threshold": "Uruchamia alert gradientu, gdy pomiar rośnie lub spada szybciej niż X jednostek na minutę (np. nagła temperatura lub skok napięcia)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Proszę podać nazwę.",
+      "empty_source": "Wybierz liczbową jednostkę docelową.",
+      "empty_thresholds": "Podaj co najmniej jedną wartość progową.",
+      "requires_two_thresholds": "Tryby zakresu wewnętrznego i zewnętrznego wymagają co najmniej dwóch progów (ograniczenie dolne i górne).",
+      "invalid_thresholds": "Progi muszą być liczbami oddzielonymi przecinkami lub prawidłowymi identyfikatorami jednostek (np. 18, 24 lub input_number.limit).",
+      "empty_labels": "Proszę określić etykiety stanu/strefy."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Skonfiguruj pomocnika limitów",
+        "description": "Dostosuj obiekt docelowy, ustawienie wstępne, tryb, progi, etykiety, histerezę, czas wstrzymania odbicia lub ikonę.",
+        "data": {
+          "source_entity": "Numeryczna jednostka docelowa",
+          "preset": "Wstępnie skonfigurowana konfiguracja",
+          "mode": "Tryb pracy/zachowanie",
+          "thresholds": "Wartości progowe (liczby oddzielone przecinkami lub identyfikatory jednostek)",
+          "labels": "Etykiety stanu/strefy (oddzielone przecinkami)",
+          "hysteresis": "Histereza/bufor szumu",
+          "hold_time": "Czas trzymania / Odbicie (sekundy)",
+          "gradient_threshold": "Próg alertu gradientowego (opcjonalnie)",
+          "icon": "Ikona (opcjonalnie)"
+        },
+        "data_description": {
+          "mode": "Zachowanie podczas pracy: „Strefy wielopoziomowe”, „W obrębie zakresu”, „Poza zakresem” (odwrócony), „Powyżej limitu” lub „Poniżej limitu”.",
+          "thresholds": "Liczby oddzielone przecinkami lub identyfikatory jednostek (np. „18, 24” lub „numer_wejściowy.min_temp, 25,0”).",
+          "labels": "Nazwy każdej strefy lub stanu oddzielone przecinkiem.",
+          "hysteresis": "CZYM JEST HISTEREZA? Histereza zapobiega szybkiemu włączaniu/wyłączaniu, gdy wartość oscyluje tuż nad granicą. Przykład: Limit 20°C z histerezą 0,5°C włącza się przy 20,5°C i wyłącza dopiero po spadku poniżej 19,5°C.",
+          "hold_time": "Sekundy, nowa wartość musi pozostać stabilna przed przełączeniem (0 = natychmiastowe).",
+          "gradient_threshold": "Próg w jednostkach na minutę umożliwiający wykrycie szybkich skoków lub spadków."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Wybierz liczbową jednostkę docelową.",
+      "empty_thresholds": "Podaj co najmniej jedną wartość progową.",
+      "requires_two_thresholds": "Tryby zakresu wewnętrznego i zewnętrznego wymagają co najmniej dwóch progów.",
+      "invalid_thresholds": "Progi muszą być liczbami oddzielonymi przecinkami lub prawidłowymi identyfikatorami jednostek.",
+      "empty_labels": "Proszę określić etykiety stanu/strefy."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Niestandardowe (zdefiniuj progi i etykiety poniżej)",
+        "inside_range": "Wewnątrz zakresu (normalnie między 18 a 24)",
+        "outside_range": "Poza zakresem (alarm poza 18 i 24 – odwrócony)",
+        "above_limit": "Powyżej limitu (aktywny, gdy >= 25)",
+        "below_limit": "Poniżej limitu (aktywny, gdy < 15)",
+        "battery": "Stan baterii (krytyczny <20, niski <40, średni <70, dobry >=70)",
+        "comfort_temp": "Temperatura komfortu (zimno <18, komfort <24, gorąco >=24)",
+        "humidity": "Wilgotność (sucho <30, optymalna <60, wilgotno >=60)",
+        "air_quality": "Jakość powietrza CO2 (dobra <800, umiarkowana <1200, słaba <1800, krytyczna >=1800)",
+        "power_standby": "Zużycie energii (tryb gotowości <5, bezczynność <200, aktywność >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Strefy wielopoziomowe (N progów ➔ N+1 stref)",
+        "inside_range": "Wewnątrz zakresu (aktywny pomiędzy dolną i górną granicą)",
+        "outside_range": "Poza zakresem (aktywny poza dolną i górną granicą – odwrócony)",
+        "above_limit": "Powyżej limitu (aktywny, gdy >= próg)",
+        "below_limit": "Poniżej limitu (aktywny, gdy < próg)"
+      }
+    }
+  }
+}

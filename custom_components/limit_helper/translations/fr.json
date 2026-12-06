@@ -1,0 +1,107 @@
+{
+  "title": "Aide à la limite",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Aide à la limite"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Créer un assistant de limite",
+        "description": "Classez n'importe quel capteur numérique en zones limites qualitatives, évaluez des limites simples ou doubles (plage intérieure/extérieure), avec des seuils d'entité dynamiques, un temps de maintien anti-rebond et une hystérésis pour éliminer la gigue.",
+        "data": {
+          "name": "Nom",
+          "source_entity": "Entité cible numérique",
+          "preset": "Configuration prédéfinie",
+          "mode": "Mode de fonctionnement/comportement",
+          "thresholds": "Valeurs seuil (nombres séparés par des virgules ou identifiants d'entité)",
+          "labels": "Étiquettes d'état/de zone (séparées par des virgules)",
+          "hysteresis": "Hystérésis/tampon de bruit",
+          "hold_time": "Temps de maintien / anti-rebond (secondes)",
+          "gradient_threshold": "Seuil d'alerte de dégradé (facultatif)",
+          "icon": "Icône (facultatif)"
+        },
+        "data_description": {
+          "source_entity": "Sélectionnez un capteur numérique (par exemple, température, batterie, alimentation, humidité, CO2) ou un assistant input_number.",
+          "preset": "Sélectionnez un préréglage rapide (par exemple, batterie, température de confort, plage intérieure/extérieure) ou choisissez « Personnalisé ».",
+          "mode": "Comportement de fonctionnement : « Zones à plusieurs niveaux », « À l'intérieur de la plage » (dans les limites), « Hors de la plage » (le comportement inversé : alertes en dehors des limites), « Au-dessus de la limite » ou « En dessous de la limite ».",
+          "thresholds": "Nombres séparés par des virgules ou identifiants d'entité (par exemple « 18, 24 » ou « input_number.min_temp, 22.0, sensor.max_temp ») pour les limites dynamiques.",
+          "labels": "Noms des états actifs ou des zones séparés par des virgules (par exemple « intérieur, extérieur » ou « faible, normal, élevé, critique »).",
+          "hysteresis": "QU'EST-CE QUE L'HYSTÉRÉSIS ? L'hystérésis empêche un battement marche/arrêt rapide lorsqu'une valeur se situe juste sur une limite. Exemple : une limite de 20°C avec une hystérésis de 0,5°C s'active à 20,5°C et ne s'éteint qu'une fois tombée en dessous de 19,5°C, garantissant une commutation propre et sans flottement.",
+          "hold_time": "Secondes minimales pendant lesquelles la valeur doit rester continuellement dans le nouvel état avant de basculer (0 = instantané). Filtre les courts pics de mesure.",
+          "gradient_threshold": "Déclenche une alerte de gradient lorsque la mesure augmente ou diminue plus rapidement que X unités par minute (par exemple, température soudaine ou surtension)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Veuillez fournir un nom.",
+      "empty_source": "Veuillez sélectionner une entité cible numérique.",
+      "empty_thresholds": "Veuillez spécifier au moins une valeur seuil.",
+      "requires_two_thresholds": "Les modes Inside et Outside Range nécessitent au moins deux seuils (limite inférieure et supérieure).",
+      "invalid_thresholds": "Les seuils doivent être des nombres séparés par des virgules ou des ID d'entité valides (par exemple 18, 24 ou input_number.limit).",
+      "empty_labels": "Veuillez spécifier les étiquettes d'état/de zone."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurer l'assistant de limite",
+        "description": "Ajustez l'entité cible, le préréglage, le mode, les seuils, les étiquettes, l'hystérésis, le temps de maintien anti-rebond ou l'icône.",
+        "data": {
+          "source_entity": "Entité cible numérique",
+          "preset": "Configuration prédéfinie",
+          "mode": "Mode de fonctionnement/comportement",
+          "thresholds": "Valeurs seuil (nombres séparés par des virgules ou identifiants d'entité)",
+          "labels": "Étiquettes d'état/de zone (séparées par des virgules)",
+          "hysteresis": "Hystérésis/tampon de bruit",
+          "hold_time": "Temps de maintien / anti-rebond (secondes)",
+          "gradient_threshold": "Seuil d'alerte de dégradé (facultatif)",
+          "icon": "Icône (facultatif)"
+        },
+        "data_description": {
+          "mode": "Comportement de fonctionnement : « Zones à plusieurs niveaux », « À l'intérieur de la plage », « Hors de la plage » (inversé), « Au-dessus de la limite » ou « En dessous de la limite ».",
+          "thresholds": "Nombres séparés par des virgules ou identifiants d'entité (par exemple « 18, 24 » ou « input_number.min_temp, 25.0 »).",
+          "labels": "Noms de chaque zone ou état séparés par une virgule.",
+          "hysteresis": "QU'EST-CE QUE L'HYSTÉRÉSIS ? L'hystérésis empêche un battement marche/arrêt rapide lorsqu'une valeur se situe juste sur une limite. Exemple : Une limite de 20°C avec une hystérésis de 0,5°C s'active à 20,5°C et ne s'éteint qu'une fois tombée en dessous de 19,5°C.",
+          "hold_time": "Secondes, une nouvelle valeur doit rester stable avant de basculer (0 = instantané).",
+          "gradient_threshold": "Seuil en unités par minute pour détecter des pics ou des baisses rapides."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Veuillez sélectionner une entité cible numérique.",
+      "empty_thresholds": "Veuillez spécifier au moins une valeur seuil.",
+      "requires_two_thresholds": "Les modes Intérieur et Hors plage nécessitent au moins deux seuils.",
+      "invalid_thresholds": "Les seuils doivent être des nombres séparés par des virgules ou des ID d'entité valides.",
+      "empty_labels": "Veuillez spécifier les étiquettes d'état/de zone."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Personnalisé (définir les seuils et les étiquettes ci-dessous)",
+        "inside_range": "Plage intérieure (normale entre 18 et 24)",
+        "outside_range": "Hors de portée (Alerte hors 18 et 24 - Inversé)",
+        "above_limit": "Au-dessus de la limite (actif lorsque >= 25)",
+        "below_limit": "En dessous de la limite (actif lorsque < 15)",
+        "battery": "État de la batterie (critique <20, faible <40, moyen <70, bon >=70)",
+        "comfort_temp": "Température de confort (Froid <18, Confortable <24, Chaud >=24)",
+        "humidity": "Humidité (sec <30, optimal <60, humide >=60)",
+        "air_quality": "Qualité de l'air CO2 (bonne <800, modérée <1 200, mauvaise <1 800, critique >=1 800)",
+        "power_standby": "Consommation d'énergie (veille <5, inactif <200, actif >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Zones multi-niveaux (N seuils ➔ N+1 zones)",
+        "inside_range": "À l'intérieur de la plage (actif entre les limites inférieure et supérieure)",
+        "outside_range": "Hors plage (actif en dehors des limites inférieure et supérieure - inversé)",
+        "above_limit": "Au-dessus de la limite (actif lorsque >= seuil)",
+        "below_limit": "En dessous de la limite (actif lorsque < seuil)"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Limiet Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limiet Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Skep Limiet Helper",
+        "description": "Kategoriseer enige numeriese sensor in kwalitatiewe limietsones, evalueer enkel- of dubbelgrense (binne/buite omvang), met dinamiese entiteitsdrempels, hou tydontploffing en histerese om jitter uit te skakel.",
+        "data": {
+          "name": "Naam",
+          "source_entity": "Numeriese teiken-entiteit",
+          "preset": "Vooraf ingestelde konfigurasie",
+          "mode": "Bedryfsmodus / Gedrag",
+          "thresholds": "Drempelwaardes (kommageskeide nommers of entiteit-ID's)",
+          "labels": "Staat-/sone-etikette (kommageskei)",
+          "hysteresis": "Histerese / Geraasbuffer",
+          "hold_time": "Hou tyd / ontbons (sekondes)",
+          "gradient_threshold": "Gradiëntwaarskuwingsdrempel (opsioneel)",
+          "icon": "Ikoon (opsioneel)"
+        },
+        "data_description": {
+          "source_entity": "Kies 'n numeriese sensor (bv. temperatuur, battery, krag, humiditeit, CO2) of input_number helper.",
+          "preset": "Kies 'n vinnige voorafinstelling (bv. Battery, Geriefstemp, Binne/Buite Reeks) of kies 'Gepasmaak'.",
+          "mode": "Bedryfsgedrag: 'Multi-Tier Zones', 'Binne-reeks' (in grense), 'Buite-reeks' (die omgekeerde gedrag: waarsku buite grense), 'Bo limiet' of 'Onder limiet'.",
+          "thresholds": "Komma-geskeide nommers of entiteit-ID's (bv. '18, 24' of 'input_number.min_temp, 22.0, sensor.max_temp') vir dinamiese limiete.",
+          "labels": "Name vir aktiewe toestande of sones geskei deur kommas (bv. 'binne, buite' of 'laag, normaal, hoog, krities').",
+          "hysteresis": "WAT IS HYSTERESE? Histerese verhoed vinnige aan/af-flapping wanneer 'n waarde reg op 'n grens beweeg. Voorbeeld: 'n Limiet van 20°C met 0.5°C histerese skakel AAN by 20.5°C en skakel net AF sodra dit onder 19.5°C val, wat skoon skakeling verseker sonder om te fladder.",
+          "hold_time": "Minimum sekondes moet die waarde voortdurend in die nuwe toestand bly voor oorskakeling (0 = kits). Filtreer kort meetpunte uit.",
+          "gradient_threshold": "Begin 'n gradiëntwaarskuwing wanneer die meting vinniger styg of daal as X eenhede per minuut (bv. skielike temperatuur of kragoplewing)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Verskaf asseblief 'n naam.",
+      "empty_source": "Kies asseblief 'n numeriese teiken-entiteit.",
+      "empty_thresholds": "Spesifiseer asseblief ten minste een drempelwaarde.",
+      "requires_two_thresholds": "Binne- en Buitereeks-modusse vereis ten minste twee drempels (onderste en boonste grens).",
+      "invalid_thresholds": "Drempels moet kommageskeide nommers of geldige entiteit-ID's wees (bv. 18, 24 of input_number.limit).",
+      "empty_labels": "Spesifiseer asseblief staat/sone-etikette."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Stel Limiet Helper op",
+        "description": "Pas teiken-entiteit, voorafinstelling, modus, drempels, etikette, histerese, debounce hold-tyd of ikoon aan.",
+        "data": {
+          "source_entity": "Numeriese teiken-entiteit",
+          "preset": "Vooraf ingestelde konfigurasie",
+          "mode": "Bedryfsmodus / Gedrag",
+          "thresholds": "Drempelwaardes (kommageskeide nommers of entiteit-ID's)",
+          "labels": "Staat-/sone-etikette (kommageskei)",
+          "hysteresis": "Histerese / Geraasbuffer",
+          "hold_time": "Hou tyd / ontbons (sekondes)",
+          "gradient_threshold": "Gradiëntwaarskuwingsdrempel (opsioneel)",
+          "icon": "Ikoon (opsioneel)"
+        },
+        "data_description": {
+          "mode": "Bedryfsgedrag: 'Multi-Tier Zones', 'Binne Reikwydte', 'Buite Reeks' (omgekeerd), 'Bo limiet' of 'Onder die limiet'.",
+          "thresholds": "Komma-geskeide nommers of entiteit-ID's (bv. '18, 24' of 'invoer_nommer.min_temp, 25.0').",
+          "labels": "Name vir elke sone of staat geskei deur kommas.",
+          "hysteresis": "WAT IS HYSTERESE? Histerese verhoed vinnige aan/af-flapping wanneer 'n waarde reg op 'n grens beweeg. Voorbeeld: 'n Limiet van 20°C met 0.5°C histerese skakel AAN by 20.5°C en skakel net AF sodra dit onder 19.5°C val.",
+          "hold_time": "Sekondes moet 'n nuwe waarde stabiel bly voor oorskakeling (0 = kits).",
+          "gradient_threshold": "Drempel in eenhede per minuut om vinnige stygings of druppels op te spoor."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Kies asseblief 'n numeriese teiken-entiteit.",
+      "empty_thresholds": "Spesifiseer asseblief ten minste een drempelwaarde.",
+      "requires_two_thresholds": "Binne- en Buitereeks-modusse vereis ten minste twee drempels.",
+      "invalid_thresholds": "Drempels moet kommageskeide nommers of geldige entiteit-ID's wees.",
+      "empty_labels": "Spesifiseer asseblief staat/sone-etikette."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Pasgemaak (definieer drempels en etikette hieronder)",
+        "inside_range": "Binneafstand (normaal tussen 18 en 24)",
+        "outside_range": "Buite bereik (waarskuwing buite 18 en 24 - Omgekeerd)",
+        "above_limit": "Bo limiet (aktief wanneer >= 25)",
+        "below_limit": "Onder limiet (aktief wanneer < 15)",
+        "battery": "Batterystatus (krities <20, laag <40, medium <70, goed >=70)",
+        "comfort_temp": "Geriefstemperatuur (koud <18, gemaklik <24, warm >=24)",
+        "humidity": "Humiditeit (Droog <30, Optimaal <60, Vogtig >=60)",
+        "air_quality": "Luggehalte CO2 (Goed <800, Matig <1200, Swak <1800, Kritiek >=1800)",
+        "power_standby": "Kragverbruik (standby <5, ledig <200, aktief >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Veelvlakkige sones (N drempels ➔ N+1 sones)",
+        "inside_range": "Binne-reeks (aktief tussen onderste en boonste grens)",
+        "outside_range": "Buite omvang (aktief buite onderste en boonste grens - omgekeerd)",
+        "above_limit": "Bo limiet (aktief wanneer >= drempelwaarde)",
+        "below_limit": "Onder limiet (aktief wanneer < drempelwaarde)"
+      }
+    }
+  }
+}

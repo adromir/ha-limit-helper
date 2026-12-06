@@ -1,0 +1,107 @@
+{
+  "title": "Pomočnik za omejitve",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Pomočnik za omejitve"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ustvari Limit Helper",
+        "description": "Kategorizirajte kateri koli numerični senzor v kvalitativna mejna območja, ocenite enojne ali dvojne meje (znotraj/zunaj območja) z dinamičnimi pragovi entitet, odbijanjem časa zadrževanja in histerezo za odpravo tresenja.",
+        "data": {
+          "name": "Ime",
+          "source_entity": "Numerična ciljna entiteta",
+          "preset": "Prednastavljena konfiguracija",
+          "mode": "Način delovanja/Vedenje",
+          "thresholds": "Mejne vrednosti (številke, ločene z vejicami, ali ID-ji entitet)",
+          "labels": "Oznake držav/območij (ločeno z vejicami)",
+          "hysteresis": "Histereza/šumni pufer",
+          "hold_time": "Čas zadrževanja/odbijanje (sekunde)",
+          "gradient_threshold": "Opozorilni prag gradienta (neobvezno)",
+          "icon": "Ikona (neobvezno)"
+        },
+        "data_description": {
+          "source_entity": "Izberite numerični senzor (npr. temperatura, baterija, moč, vlažnost, CO2) ali pomočnik input_number.",
+          "preset": "Izberite hitro prednastavitev (npr. Battery, Comfort Temp, Inside/Outside Range) ali izberite »Po meri«.",
+          "mode": "Delovno vedenje: 'Multi-Tier Zones', 'Inside Range' (v mejah), 'Outside Range' (obrnjeno vedenje: opozarja zunaj meja), 'Above Limit' ali 'Below Limit'.",
+          "thresholds": "Z vejicami ločene številke ali ID-ji entitet (npr. '18, 24' ali 'input_number.min_temp, 22.0, sensor.max_temp') za dinamične omejitve.",
+          "labels": "Imena za aktivna stanja ali območja, ločena z vejicami (npr. 'znotraj, zunaj' ali 'nizko, normalno, visoko, kritično').",
+          "hysteresis": "KAJ JE HISTEREZA? Histereza preprečuje hitre vklope/izklope, ko vrednost lebdi točno na meji. Primer: meja 20 °C s histerezo 0,5 °C se VKLOPI pri 20,5 °C in IZKLOPI šele, ko pade pod 19,5 °C, kar zagotavlja čisto preklapljanje brez tresenja.",
+          "hold_time": "Najmanjše število sekund mora vrednost neprekinjeno ostati v novem stanju pred preklopom (0 = trenutek). Filtrira kratke konice meritev.",
+          "gradient_threshold": "Sproži opozorilo o gradientu, ko meritev naraste ali pade hitreje kot X enot na minuto (npr. nenadna temperatura ali udar električne energije)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Navedite ime.",
+      "empty_source": "Izberite številsko ciljno entiteto.",
+      "empty_thresholds": "Določite vsaj eno mejno vrednost.",
+      "requires_two_thresholds": "Načina znotraj in zunaj obsega zahtevata vsaj dva praga (spodnjo in zgornjo mejo).",
+      "invalid_thresholds": "Mejne vrednosti morajo biti z vejicami ločene številke ali veljavni ID-ji entitet (npr. 18, 24 ali input_number.limit).",
+      "empty_labels": "Določite oznake držav/območij."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Konfigurirajte Limit Helper",
+        "description": "Prilagodite ciljno entiteto, prednastavitev, način, pragove, oznake, histerezo, čas zadrževanja odboja ali ikono.",
+        "data": {
+          "source_entity": "Numerična ciljna entiteta",
+          "preset": "Prednastavljena konfiguracija",
+          "mode": "Način delovanja/Vedenje",
+          "thresholds": "Mejne vrednosti (številke, ločene z vejicami, ali ID-ji entitet)",
+          "labels": "Oznake držav/območij (ločeno z vejicami)",
+          "hysteresis": "Histereza/šumni pufer",
+          "hold_time": "Čas zadrževanja/odbijanje (sekunde)",
+          "gradient_threshold": "Opozorilni prag gradienta (neobvezno)",
+          "icon": "Ikona (neobvezno)"
+        },
+        "data_description": {
+          "mode": "Delovno vedenje: 'Večnivojske cone', 'Notranji obseg', 'Zunaj obseg' (obrnjeno), 'Nad mejo' ali 'Pod mejo'.",
+          "thresholds": "Z vejicami ločene številke ali ID-ji entitet (npr. '18, 24' ali 'input_number.min_temp, 25.0').",
+          "labels": "Imena za vsako območje ali državo, ločena z vejico.",
+          "hysteresis": "KAJ JE HISTEREZA? Histereza preprečuje hitre vklope/izklope, ko vrednost lebdi točno na meji. Primer: meja 20 °C s histerezo 0,5 °C se VKLOPI pri 20,5 °C in IZKLOPI šele, ko pade pod 19,5 °C.",
+          "hold_time": "Sekund mora nova vrednost ostati stabilna pred preklopom (0 = trenutek).",
+          "gradient_threshold": "Mejna vrednost v enotah na minuto za zaznavanje hitrih skokov ali padcev."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Izberite številsko ciljno entiteto.",
+      "empty_thresholds": "Določite vsaj eno mejno vrednost.",
+      "requires_two_thresholds": "Načina znotraj in zunaj obsega zahtevata vsaj dva praga.",
+      "invalid_thresholds": "Mejne vrednosti morajo biti z vejicami ločene številke ali veljavni ID-ji entitet.",
+      "empty_labels": "Določite oznake držav/območij."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Po meri (spodaj določite pragove in oznake)",
+        "inside_range": "Notranji razpon (normalno med 18 in 24)",
+        "outside_range": "Zunaj območja (opozorilo zunaj 18 in 24 – obrnjeno)",
+        "above_limit": "Nad mejo (aktivno, ko je >= 25)",
+        "below_limit": "Pod mejo (aktivno, ko < 15)",
+        "battery": "Stanje baterije (kritično <20, nizko <40, srednje <70, dobro >=70)",
+        "comfort_temp": "Udobna temperatura (hladno <18, udobno <24, vroče >=24)",
+        "humidity": "Vlažnost (suho <30, optimalno <60, vlažno >=60)",
+        "air_quality": "Kakovost zraka CO2 (dobro <800, zmerno <1200, slabo <1800, kritično >=1800)",
+        "power_standby": "Poraba energije (pripravljenost <5, nedejavnost <200, aktivnost >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Večstopenjske cone (N pragov ➔ N+1 con)",
+        "inside_range": "Notranji obseg (aktiven med spodnjo in zgornjo mejo)",
+        "outside_range": "Zunaj območja (aktiven zunaj spodnje in zgornje meje – obrnjeno)",
+        "above_limit": "Nad mejo (aktivno, ko je >= prag)",
+        "below_limit": "Pod mejo (aktivno, ko < prag)"
+      }
+    }
+  }
+}

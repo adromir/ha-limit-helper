@@ -1,0 +1,107 @@
+{
+  "title": "Piiriabiline",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Piiriabiline"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Looge Limit Helper",
+        "description": "Jaotage kõik numbrilised andurid kvalitatiivsetesse piirtsoonidesse, hinnake ühe- või topeltpiire (vahemikus sees/väljas), dünaamiliste olemilävede, ooteaja tagasilöögi ja hüstereesiga, et vältida värinat.",
+        "data": {
+          "name": "Nimi",
+          "source_entity": "Numbriline sihtüksus",
+          "preset": "Eelseadistatud konfiguratsioon",
+          "mode": "Töörežiim / käitumine",
+          "thresholds": "Läviväärtused (komadega eraldatud numbrid või olemi ID-d)",
+          "labels": "Oleku/tsooni sildid (komadega eraldatud)",
+          "hysteresis": "Hüsterees/mürapuhver",
+          "hold_time": "Ooteaeg / tagasilöök (sekundites)",
+          "gradient_threshold": "Gradiendi hoiatuslävi (valikuline)",
+          "icon": "Ikoon (valikuline)"
+        },
+        "data_description": {
+          "source_entity": "Valige numbriandur (nt temperatuur, aku, toide, niiskus, CO2) või sisendi_numbri abimees.",
+          "preset": "Valige kiire eelseadistus (nt aku, mugavustemperatuur, sees/väljas vahemik) või valige \"Kohandatud\".",
+          "mode": "Töökäitumine: \"Mitmetasandilised tsoonid\", \"vahemikus sees\" (piirides), \"väljaspool vahemikku\" (ümberpööratud käitumine: hoiatused väljaspool piire), \"Üle piiri\" või \"Alla piiri\".",
+          "thresholds": "Komaga eraldatud numbrid või olemi ID-d (nt '18, 24' või 'input_number.min_temp, 22.0, sensor.max_temp') dünaamiliste piirangute jaoks.",
+          "labels": "Komaga eraldatud aktiivsete olekute või tsoonide nimed (nt „sees, väljas” või „madal, normaalne, kõrge, kriitiline”).",
+          "hysteresis": "MIS ON HÜSTEREES? Hüsterees takistab kiiret sisse- ja väljalülitamist, kui väärtus hõljub otse piiril. Näide: 20 °C piirang 0,5 °C hüstereesiga lülitub SISSE 20,5 °C juures ja lülitub VÄLJA ainult siis, kui temperatuur langeb alla 19,5 °C, tagades puhta lülitumise ilma laperdamiseta.",
+          "hold_time": "Minimaalne sekund peab enne ümberlülitamist jääma pidevalt uude olekusse (0 = hetkeline). Filtreerib lühikesed mõõtmistulgad.",
+          "gradient_threshold": "Käivitab gradiendi hoiatuse, kui mõõtmine tõuseb või langeb kiiremini kui X ühikut minutis (nt äkiline temperatuur või voolu tõus)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Sisestage nimi.",
+      "empty_source": "Valige numbriline sihtmärk.",
+      "empty_thresholds": "Määrake vähemalt üks läviväärtus.",
+      "requires_two_thresholds": "Režiimid Inside ja Outside Range nõuavad vähemalt kahte läve (alumine ja ülemine piir).",
+      "invalid_thresholds": "Läved peavad olema komadega eraldatud numbrid või kehtivad olemi ID-d (nt 18, 24 või input_number.limit).",
+      "empty_labels": "Palun täpsustage osariigi/tsooni sildid."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Seadistage Limit Helper",
+        "description": "Reguleerige sihtolemit, eelseadistust, režiimi, lävesid, silte, hüstereesi, tagasilöögi ooteaega või ikooni.",
+        "data": {
+          "source_entity": "Numbriline sihtüksus",
+          "preset": "Eelseadistatud konfiguratsioon",
+          "mode": "Töörežiim / käitumine",
+          "thresholds": "Läviväärtused (komadega eraldatud numbrid või olemi ID-d)",
+          "labels": "Oleku/tsooni sildid (komadega eraldatud)",
+          "hysteresis": "Hüsterees/mürapuhver",
+          "hold_time": "Ooteaeg / tagasilöök (sekundites)",
+          "gradient_threshold": "Gradiendi hoiatuslävi (valikuline)",
+          "icon": "Ikoon (valikuline)"
+        },
+        "data_description": {
+          "mode": "Töökäitumine: „Multi-Tier Zones”, „Inside Range”, „Outside Range” (ümberpööratud), „Above Limit” või „Below Limit”.",
+          "thresholds": "Komaga eraldatud numbrid või olemi ID-d (nt '18, 24' või 'sisend_number.min_temp, 25,0').",
+          "labels": "Komaga eraldatud iga tsooni või osariigi nimed.",
+          "hysteresis": "MIS ON HÜSTEREES? Hüsterees takistab kiiret sisse- ja väljalülitamist, kui väärtus hõljub otse piiril. Näide: 20 °C piirang 0,5 °C hüstereesiga lülitub SISSE 20,5 °C juures ja VÄLJA ainult siis, kui temperatuur langeb alla 19,5 °C.",
+          "hold_time": "Sekundites peab uus väärtus enne ümberlülitamist jääma stabiilseks (0 = vahetu).",
+          "gradient_threshold": "Lävi ühikutes minutis, et tuvastada kiireid hüppeid või langusi."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Valige numbriline sihtmärk.",
+      "empty_thresholds": "Määrake vähemalt üks läviväärtus.",
+      "requires_two_thresholds": "Režiimid Inside ja Outside Range nõuavad vähemalt kahte läve.",
+      "invalid_thresholds": "Läved peavad olema komadega eraldatud numbrid või kehtivad olemi ID-d.",
+      "empty_labels": "Palun täpsustage osariigi/tsooni sildid."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Kohandatud (määratlege läved ja sildid allpool)",
+        "inside_range": "Vahemiku sees (tavaline vahemikus 18–24)",
+        "outside_range": "Väljaspool ulatust (hoiatus väljaspool 18 ja 24 – ümberpööratud)",
+        "above_limit": "Üle piiri (aktiivne, kui >= 25)",
+        "below_limit": "Alla limiidi (aktiivne, kui < 15)",
+        "battery": "Aku olek (kriitiline <20, madal <40, keskmine <70, hea >=70)",
+        "comfort_temp": "Mugavustemperatuur (külm <18, mugav <24, kuum >=24)",
+        "humidity": "Niiskus (kuiv <30, optimaalne <60, niiske >=60)",
+        "air_quality": "Õhukvaliteet CO2 (hea <800, keskmine <1200, halb <1800, kriitiline >=1800)",
+        "power_standby": "Energiatarve (ooterežiim <5, tühikäik <200, aktiivne >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Mitmetasandilised tsoonid (N künnist ➔ N+1 tsooni)",
+        "inside_range": "Vahemiku sees (aktiivne alumise ja ülemise piiri vahel)",
+        "outside_range": "Väljaspool vahemikku (aktiivne väljaspool alumist ja ülemist piiri – ümberpööratud)",
+        "above_limit": "Üle limiidi (aktiivne, kui >= lävi)",
+        "below_limit": "Alla limiidi (aktiivne, kui < lävi)"
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Luo Limit Helper",
+        "description": "Luokittele mikä tahansa numeerinen anturi laadullisiin rajavyöhykkeisiin, arvioi yksi- tai kaksoisrajat (alueen sisällä/ulkopuolella), dynaamisilla kokonaisuuden kynnyksillä, pitoajan palautuksella ja hystereesillä värinän eliminoimiseksi.",
+        "data": {
+          "name": "Nimi",
+          "source_entity": "Numeerinen kohdeentiteetti",
+          "preset": "Esiasetettu kokoonpano",
+          "mode": "Toimintatila / käyttäytyminen",
+          "thresholds": "Kynnysarvot (pilkuilla erotetut numerot tai kokonaisuuden tunnukset)",
+          "labels": "Tila-/vyöhyketunnisteet (pilkuilla erotettu)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "hold_time": "Hold Time / Debounce (seconds)",
+          "gradient_threshold": "Gradient Alert Threshold (optional)",
+          "icon": "Kuvake (valinnainen)"
+        },
+        "data_description": {
+          "source_entity": "Valitse numeerinen anturi (esim. lämpötila, akku, teho, kosteus, CO2) tai input_number-apu.",
+          "preset": "Valitse pika-esiasetus (esim. akku, mukavuuslämpötila, sisä-/ulkoalue) tai valitse 'Custom'.",
+          "mode": "Toimintatapa: 'Multi-Tier Zones', 'Inside Range' (rajoissa), 'Outside Range' (käänteinen toiminta: hälytykset rajojen ulkopuolella), 'Above Limit' tai 'Below Limit'.",
+          "thresholds": "Pilkuilla erotetut numerot tai entiteettitunnukset (esim. '18, 24' tai 'tulon_numero.min_lämpö, 22.0, sensor.max_temp') dynaamisille rajoituksille.",
+          "labels": "Aktiivisten tilojen tai vyöhykkeiden nimet erotettuina pilkuilla (esim. \"sisällä, ulkopuolella\" tai \"matala, normaali, korkea, kriittinen\").",
+          "hysteresis": "MITÄ HYSTEREESI ON? Hystereesi estää nopean päälle/pois värähtelyn, kun arvo leijuu aivan rajalla. Esimerkki: 20 °C:n raja 0,5 °C:n hystereesillä kytkeytyy PÄÄLLE 20,5 °C:n lämpötilassa ja sammuu vain, kun lämpötila laskee alle 19,5 °C:n, mikä varmistaa puhtaan kytkennän ilman värähtelyä.",
+          "hold_time": "Minimi sekunti arvon tulee pysyä jatkuvasti uudessa tilassa ennen vaihtoa (0 = välitön). Suodattaa lyhyet mittauspiikit.",
+          "gradient_threshold": "Laukaisee gradienttihälytyksen, kun mittausarvo nousee tai laskee nopeammin kuin X yksikköä minuutissa (esim. äkillinen lämpötila tai tehopiikki)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Anna nimi.",
+      "empty_source": "Valitse numeerinen kohdekokonaisuus.",
+      "empty_thresholds": "Määritä vähintään yksi kynnysarvo.",
+      "requires_two_thresholds": "Inside- ja Outside Range -tilat vaativat vähintään kaksi kynnysarvoa (ala- ja yläraja).",
+      "invalid_thresholds": "Kynnysten on oltava pilkuilla erotettuja numeroita tai kelvollisia entiteettitunnuksia (esim. 18, 24 tai input_number.limit).",
+      "empty_labels": "Määritä osavaltion/vyöhykkeen tunnisteet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Määritä Limit Helper",
+        "description": "Säädä kohdekokonaisuutta, esiasetusta, tilaa, kynnysarvoja, tunnisteita, hystereesiä, palautuksen pitoaikaa tai kuvaketta.",
+        "data": {
+          "source_entity": "Numeerinen kohdeentiteetti",
+          "preset": "Esiasetettu kokoonpano",
+          "mode": "Toimintatila / käyttäytyminen",
+          "thresholds": "Kynnysarvot (pilkuilla erotetut numerot tai kokonaisuuden tunnukset)",
+          "labels": "Tila-/vyöhyketunnisteet (pilkuilla erotettu)",
+          "hysteresis": "Hysteresis / Noise Buffer",
+          "hold_time": "Hold Time / Debounce (seconds)",
+          "gradient_threshold": "Gradient Alert Threshold (optional)",
+          "icon": "Kuvake (valinnainen)"
+        },
+        "data_description": {
+          "mode": "Toimintatapa: \"Multi-Tier Zones\", \"Inside Range\", \"Outside Range\" (käänteinen), \"Above Limit\" tai \"Below Limit\".",
+          "thresholds": "Pilkuilla erotetut numerot tai kokonaisuuden tunnukset (esim. '18, 24' tai 'syöttönumero.min_lämpö, ​​25,0').",
+          "labels": "Jokaisen vyöhykkeen tai osavaltion nimet erotettuna pilkulla.",
+          "hysteresis": "MITÄ HYSTEREESI ON? Hystereesi estää nopean päälle/pois värähtelyn, kun arvo leijuu aivan rajalla. Esimerkki: 20 °C:n raja 0,5 °C:n hystereesillä kytkeytyy PÄÄLLE 20,5 °C:ssa ja sammuu vain, kun lämpötila laskee alle 19,5 °C:n.",
+          "hold_time": "Sekuntia uuden arvon on pysyttävä vakaana ennen vaihtoa (0 = välitön).",
+          "gradient_threshold": "Kynnys yksikköinä minuutissa, jotta voidaan havaita nopeita piikkejä tai pudotuksia."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Valitse numeerinen kohdekokonaisuus.",
+      "empty_thresholds": "Määritä vähintään yksi kynnysarvo.",
+      "requires_two_thresholds": "Inside- ja Outside Range -tilat vaativat vähintään kaksi kynnysarvoa.",
+      "invalid_thresholds": "Kynnysten on oltava pilkuilla erotettuja numeroita tai kelvollisia entiteettitunnuksia.",
+      "empty_labels": "Määritä osavaltion/vyöhykkeen tunnisteet."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Mukautettu (määritä kynnykset ja tunnisteet alla)",
+        "inside_range": "Alueen sisällä (normaali 18-24)",
+        "outside_range": "Alueen ulkopuolella (hälytys 18 ja 24 ulkopuolella – käänteinen)",
+        "above_limit": "Rajan yläpuolella (aktiivinen, kun >= 25)",
+        "below_limit": "Alle rajan (aktiivinen, kun < 15)",
+        "battery": "Akun tila (kriittinen <20, matala <40, keskitaso <70, hyvä >=70)",
+        "comfort_temp": "Mukavuuslämpötila (kylmä <18, mukava <24, kuuma >=24)",
+        "humidity": "Humidity (Dry <30, Optimal <60, Humid >=60)",
+        "air_quality": "Ilmanlaatu CO2 (hyvä <800, kohtalainen <1200, huono <1800, kriittinen >=1800)",
+        "power_standby": "Virrankulutus (valmiustila <5, tyhjäkäynti <200, aktiivinen >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Monitasoiset vyöhykkeet (N kynnysarvoa ➔ N+1 vyöhykettä)",
+        "inside_range": "Alueen sisällä (aktiivinen ala- ja ylärajan välillä)",
+        "outside_range": "Alueen ulkopuolella (aktiivinen ala- ja ylärajan ulkopuolella - käänteinen)",
+        "above_limit": "Rajan yläpuolella (aktiivinen, kun >= kynnys)",
+        "below_limit": "Rajan alapuolella (aktiivinen, kun < kynnys)"
+      }
+    }
+  }
+}

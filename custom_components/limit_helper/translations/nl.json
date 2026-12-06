@@ -1,0 +1,107 @@
+{
+  "title": "Beperkte helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Beperkte helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Limiethelper maken",
+        "description": "Categoriseer elke numerieke sensor in kwalitatieve limietzones, evalueer enkele of dubbele grenzen (binnen/buiten bereik), met dynamische entiteitsdrempels, debouncering van de vasthoudtijd en hysteresis om jitter te elimineren.",
+        "data": {
+          "name": "Naam",
+          "source_entity": "Numerieke doelentiteit",
+          "preset": "Vooraf ingestelde configuratie",
+          "mode": "Bedrijfsmodus / Gedrag",
+          "thresholds": "Drempelwaarden (door komma's gescheiden getallen of entiteits-ID's)",
+          "labels": "Staat-/zonelabels (door komma's gescheiden)",
+          "hysteresis": "Hysteresis / Ruisbuffer",
+          "hold_time": "Houdtijd/debounce (seconden)",
+          "gradient_threshold": "Verloopwaarschuwingsdrempel (optioneel)",
+          "icon": "Pictogram (optioneel)"
+        },
+        "data_description": {
+          "source_entity": "Selecteer een numerieke sensor (bijvoorbeeld temperatuur, batterij, vermogen, vochtigheid, CO2) of input_number-helper.",
+          "preset": "Selecteer een snelle preset (bijv. Batterij, Comforttemperatuur, Binnen/buiten bereik) of kies 'Aangepast'.",
+          "mode": "Bedieningsgedrag: 'Multi-tier zones', 'Binnen bereik' (binnen de grenzen), 'Buiten bereik' (het omgekeerde gedrag: waarschuwingen buiten de grenzen), 'Boven de limiet' of 'Onder de limiet'.",
+          "thresholds": "Door komma's gescheiden getallen of entiteit-ID's (bijvoorbeeld '18, 24' of 'input_number.min_temp, 22.0, sensor.max_temp') voor dynamische limieten.",
+          "labels": "Namen voor actieve toestanden of zones, gescheiden door komma's (bijvoorbeeld 'binnen, buiten' of 'laag, normaal, hoog, kritisch').",
+          "hysteresis": "WAT IS HYSTERESE? Hysteresis voorkomt snel aan/uit-fladderen wanneer een waarde precies op een grens zweeft. Voorbeeld: Een limiet van 20°C met een hysteresis van 0,5°C gaat AAN bij 20,5°C en gaat pas UIT zodra deze onder de 19,5°C komt, waardoor een zuivere schakeling zonder gefladder wordt gegarandeerd.",
+          "hold_time": "Minimale seconden dat de waarde continu in de nieuwe status moet blijven voordat er wordt overgeschakeld (0 = direct). Filtert korte meetpieken weg.",
+          "gradient_threshold": "Activeert een gradiëntwaarschuwing wanneer de meting sneller stijgt of daalt dan X eenheden per minuut (bijvoorbeeld een plotselinge temperatuur- of stroomstoot)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Geef een naam op.",
+      "empty_source": "Selecteer een numerieke doelentiteit.",
+      "empty_thresholds": "Geef minimaal één drempelwaarde op.",
+      "requires_two_thresholds": "Voor de modi Binnen en Buiten bereik zijn minimaal twee drempels vereist (onder- en bovengrens).",
+      "invalid_thresholds": "Drempels moeten door komma's gescheiden getallen of geldige entiteits-ID's zijn (bijvoorbeeld 18, 24 of input_number.limit).",
+      "empty_labels": "Geef staat-/zonelabels op."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configureer Limiethelper",
+        "description": "Pas de doelentiteit, voorinstelling, modus, drempels, labels, hysteresis, debounce-vasthoudtijd of pictogram aan.",
+        "data": {
+          "source_entity": "Numerieke doelentiteit",
+          "preset": "Vooraf ingestelde configuratie",
+          "mode": "Bedrijfsmodus / Gedrag",
+          "thresholds": "Drempelwaarden (door komma's gescheiden getallen of entiteits-ID's)",
+          "labels": "Staat-/zonelabels (door komma's gescheiden)",
+          "hysteresis": "Hysteresis / Ruisbuffer",
+          "hold_time": "Houdtijd/debounce (seconden)",
+          "gradient_threshold": "Verloopwaarschuwingsdrempel (optioneel)",
+          "icon": "Pictogram (optioneel)"
+        },
+        "data_description": {
+          "mode": "Bedieningsgedrag: 'Multi-tier zones', 'Binnen bereik', 'Buiten bereik' (omgekeerd), 'Boven limiet' of 'Onder limiet'.",
+          "thresholds": "Door komma's gescheiden getallen of entiteits-ID's (bijvoorbeeld '18, 24' of 'input_number.min_temp, 25.0').",
+          "labels": "Namen voor elke zone of staat, gescheiden door een komma.",
+          "hysteresis": "WAT IS HYSTERESE? Hysteresis voorkomt snel aan/uit-fladderen wanneer een waarde precies op een grens zweeft. Voorbeeld: Een limiet van 20°C met een hysteresis van 0,5°C gaat AAN bij 20,5°C en gaat pas UIT zodra deze onder de 19,5°C komt.",
+          "hold_time": "Seconden dat een nieuwe waarde stabiel moet blijven voordat er wordt overgeschakeld (0 = direct).",
+          "gradient_threshold": "Drempel in eenheden per minuut om snelle pieken of dalen te detecteren."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Selecteer een numerieke doelentiteit.",
+      "empty_thresholds": "Geef minimaal één drempelwaarde op.",
+      "requires_two_thresholds": "De modi Binnen en Buiten bereik vereisen minimaal twee drempels.",
+      "invalid_thresholds": "Drempels moeten door komma's gescheiden cijfers of geldige entiteits-ID's zijn.",
+      "empty_labels": "Geef staat-/zonelabels op."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Aangepast (definieer hieronder drempels en labels)",
+        "inside_range": "Binnen bereik (normaal tussen 18 en 24)",
+        "outside_range": "Buiten bereik (waarschuwing buiten 18 en 24 - omgekeerd)",
+        "above_limit": "Boven limiet (actief wanneer >= 25)",
+        "below_limit": "Onder limiet (actief wanneer < 15)",
+        "battery": "Batterijstatus (kritiek <20, laag <40, gemiddeld <70, goed >=70)",
+        "comfort_temp": "Comforttemperatuur (koud <18, comfortabel <24, warm >=24)",
+        "humidity": "Vochtigheid (droog <30, optimaal <60, vochtig >=60)",
+        "air_quality": "Luchtkwaliteit CO2 (goed <800, matig <1200, slecht <1800, kritisch >=1800)",
+        "power_standby": "Stroomverbruik (stand-by <5, inactief <200, actief >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Multi-tier zones (N drempels ➔ N+1 zones)",
+        "inside_range": "Binnen bereik (actief tussen onder- en bovengrens)",
+        "outside_range": "Buiten bereik (actief buiten onder- en bovengrens - omgekeerd)",
+        "above_limit": "Boven limiet (actief wanneer >= drempel)",
+        "below_limit": "Onder limiet (actief wanneer < drempelwaarde)"
+      }
+    }
+  }
+}

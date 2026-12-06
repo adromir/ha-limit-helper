@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Limit Helper erstellen",
+        "description": "Kategoriséiert all numeresche Sensor a qualitativ Limitzonen, evaluéiert eenzel oder duebel Grenzen (bannenzeg / baussenzeg), mat dynamesche Entitéitsschwellen, hält Zäitdebouncing, an Hysteresis fir Jitter ze eliminéieren.",
+        "data": {
+          "name": "Numm",
+          "source_entity": "Numeresch Zil Entitéit",
+          "preset": "Preset Configuratioun",
+          "mode": "Operatiounsmodus / Verhalen",
+          "thresholds": "Schwellwäerter (komma-getrennten Zuelen oder Entitéit IDen)",
+          "labels": "Staat / Zone Labels (komm getrennt)",
+          "hysteresis": "Hysteresis / Kaméidi Buffer",
+          "hold_time": "Halt Zäit / Debounce (Sekonnen)",
+          "gradient_threshold": "Gradient Alert Threshold (optional)",
+          "icon": "Ikon (optional)"
+        },
+        "data_description": {
+          "source_entity": "Wielt en numeresche Sensor (zB Temperatur, Batterie, Kraaft, Fiichtegkeet, CO2) oder Input_number Helper.",
+          "preset": "Wielt e schnelle Preset (zB Batterie, Komforttemperatur, Inside / Outside Range) oder wielt 'Custom'.",
+          "mode": "Betriebsverhalen: 'Multi-Tier Zonen', 'Inside Range' (a Grenzen), 'Outside Range' (dat ëmgedréint Verhalen: Alarmer ausserhalb Grenzen), 'Above Limit' oder 'Below Limit'.",
+          "thresholds": "Komma-getrennt Zuelen oder Entitéit IDen (zB '18, 24' oder 'input_number.min_temp, 22.0, sensor.max_temp') fir dynamesch Grenzen.",
+          "labels": "Nimm fir aktiv Staaten oder Zonen getrennt duerch Komma (zB 'bannen, baussen' oder 'niddereg, normal, héich, kritesch').",
+          "hysteresis": "WAT ASS HYSTERESIS? Hysteresis verhënnert séier On / Off Flapping wann e Wäert direkt op enger Grenz hovert. Beispill: Eng Limit vun 20°C mat 0,5°C Hysterese schalt ON bei 20,5°C a schalt nëmmen OFF eemol ënner 19,5°C falen, fir propper Schalter ouni Fladder ze garantéieren.",
+          "hold_time": "Minimum Sekonnen muss de Wäert kontinuéierlech am neie Staat bleiwen virum Wiessel (0 = Instant). Filtert kuerz Miessspikes.",
+          "gradient_threshold": "Ausléist e Gradientalarm wann d'Messung méi séier eropgeet oder fällt wéi X Eenheeten pro Minutt (z."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Gitt weg en Numm.",
+      "empty_source": "Wielt w.e.g. eng numeresch Zilentitéit.",
+      "empty_thresholds": "Gitt w.e.g. op d'mannst ee Schwellwäert un.",
+      "requires_two_thresholds": "Inside an Outside Range Modi erfuerderen op d'mannst zwee Schwellen (ënneschten an ieweschte Grenz).",
+      "invalid_thresholds": "D'Schwelle musse komma-getrennt Zuelen oder gëlteg Entitéits-IDs sinn (zB 18, 24 oder input_number.limit).",
+      "empty_labels": "Weg uginn Staat / Zone Etiketten."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Limit Helper konfiguréieren",
+        "description": "Ajustéiert Zilentitéit, Preset, Modus, Schwellen, Etiketten, Hysteresis, Debounce Hold Zäit oder Ikon.",
+        "data": {
+          "source_entity": "Numeresch Zil Entitéit",
+          "preset": "Preset Configuratioun",
+          "mode": "Operatiounsmodus / Verhalen",
+          "thresholds": "Schwellwäerter (komma-getrennten Zuelen oder Entitéit IDen)",
+          "labels": "Staat / Zone Labels (komm getrennt)",
+          "hysteresis": "Hysteresis / Kaméidi Buffer",
+          "hold_time": "Halt Zäit / Debounce (Sekonnen)",
+          "gradient_threshold": "Gradient Alert Threshold (optional)",
+          "icon": "Ikon (optional)"
+        },
+        "data_description": {
+          "mode": "Betriebsverhalen: 'Multi-Tier Zonen', 'Inside Range', 'Outside Range' (invertéiert), 'Above Limit' oder 'Below Limit'.",
+          "thresholds": "Komma-getrennt Zuelen oder Entitéit IDen (zB '18, 24' oder 'input_number.min_temp, 25.0').",
+          "labels": "Nimm fir all Zone oder Staat getrennt duerch Komma.",
+          "hysteresis": "WAT ASS HYSTERESIS? Hysteresis verhënnert séier On / Off Flapping wann e Wäert direkt op enger Grenz hovert. Beispill: Eng Limit vun 20°C mat 0,5°C Hysteresis gëtt bei 20,5°C ON a gëtt nëmmen OFF eemol ënner 19,5°C falen.",
+          "hold_time": "Sekonnen muss en neie Wäert stabil bleiwen virum Wiessel (0 = Instant).",
+          "gradient_threshold": "Schwell an Eenheeten pro Minutt fir séier Spikes oder Drëpsen z'entdecken."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Wielt w.e.g. eng numeresch Zilentitéit.",
+      "empty_thresholds": "Gitt w.e.g. op d'mannst ee Schwellwäert un.",
+      "requires_two_thresholds": "Inside an Outside Range Modi erfuerderen op d'mannst zwee Schwellen.",
+      "invalid_thresholds": "D'Schwelle musse komma-getrennt Zuelen oder gëlteg Entitéits-IDen sinn.",
+      "empty_labels": "Weg uginn Staat / Zone Etiketten."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Benotzerdefinéiert (definéiert Schwellen & Etiketten hei ënnen)",
+        "inside_range": "Innere Range (Normal tëscht 18 an 24)",
+        "outside_range": "Aussenberäich (Alarm ausserhalb 18 an 24 - Invertéiert)",
+        "above_limit": "Iwwer Limit (Aktiv wann >= 25)",
+        "below_limit": "Ënner Limit (aktiv wann < 15)",
+        "battery": "Batteriestatus (kritesch <20, Niddereg <40, Mëttelméisseg <70, Gutt >=70)",
+        "comfort_temp": "Komforttemperatur (Kält <18, Komfortabel <24, waarm >=24)",
+        "humidity": "Fiichtegkeet (Dréchen <30, Optimal <60, Fiichtegkeet >=60)",
+        "air_quality": "Loftqualitéit CO2 (Gutt <800, Mëttelméisseg <1200, Schlecht <1800, Kritesch >=1800)",
+        "power_standby": "Energieverbrauch (Standby <5, Idle <200, Aktiv >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Multi-Tier Zonen (N Schwellen ➔ N+1 Zonen)",
+        "inside_range": "Innere Range (aktiv tëscht ënneschten an ieweschten Grenzen)",
+        "outside_range": "Ausserhalb Range (Aktiv ausserhalb ënnescht an iewescht Grenz - Invertéiert)",
+        "above_limit": "Iwwer Limit (Aktiv wann >= Schwell)",
+        "below_limit": "Ënner Limit (aktiv wann < Schwell)"
+      }
+    }
+  }
+}

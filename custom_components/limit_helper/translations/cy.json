@@ -1,0 +1,107 @@
+{
+  "title": "Cynorthwyydd Cyfyngu",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Cynorthwyydd Cyfyngu"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Creu Cynorthwyydd Terfyn",
+        "description": "Categoreiddiwch unrhyw synhwyrydd rhifol yn barthau terfyn ansoddol, gwerthuswch ffiniau sengl neu ddwbl (y tu mewn/y tu allan), gyda throthwyon endid deinamig, dal datgymalu amser, a hysteresis i ddileu jitter.",
+        "data": {
+          "name": "Enw",
+          "source_entity": "Endid Targed Rhifol",
+          "preset": "Cyfluniad Rhagosodedig",
+          "mode": "Modd Gweithredu / Ymddygiad",
+          "thresholds": "Gwerthoedd Trothwy (rhifau wedi'u gwahanu gan goma neu IDau endid)",
+          "labels": "Labeli Talaith / Parth (wedi'u gwahanu gan goma)",
+          "hysteresis": "Hysteresis / Clustogi Sŵn",
+          "hold_time": "Dal Amser / Debounce (eiliadau)",
+          "gradient_threshold": "Trothwy Rhybudd Graddiant (dewisol)",
+          "icon": "Eicon (dewisol)"
+        },
+        "data_description": {
+          "source_entity": "Dewiswch synhwyrydd rhifol (e.e. tymheredd, batri, pŵer, lleithder, CO2) neu gynorthwyydd rhif mewnbwn.",
+          "preset": "Dewiswch ragosodiad cyflym (e.e. Batri, Tymheredd Cysur, Ystod Tu Mewn / Tu Allan) neu dewiswch 'Custom'.",
+          "mode": "Ymddygiad gweithredu: 'Parthau Aml-Haen', 'Ystod Tu Mewn' (mewn terfynau), 'Ystod y Tu Allan' (yr ymddygiad gwrthdro: rhybuddion o'r tu allan), 'Uwchben y Terfyn', neu 'Islaw'r Terfyn'.",
+          "thresholds": "Rhifau wedi'u gwahanu gan goma neu IDau endid (e.e. '18, 24' neu 'input_number.min_temp, 22.0, sensor.max_temp') ar gyfer terfynau deinamig.",
+          "labels": "Enwau ar gyfer cyflyrau neu barthau gweithredol sydd wedi’u gwahanu gan atalnodau (e.e. ‘y tu mewn, y tu allan’ neu ‘isel, normal, uchel, critigol’).",
+          "hysteresis": "BETH YW HYSTERESIS? Mae hysteresis yn atal fflapio ymlaen/diffodd yn gyflym pan fydd gwerth yn hofran i'r dde ar ffin. Enghraifft: Mae terfyn o 20°C gyda hysteresis 0.5°C yn troi YMLAEN ar 20.5°C a dim ond yn troi i FFWRDD unwaith y bydd yn disgyn o dan 19.5°C, gan sicrhau switsio glân heb fflwter.",
+          "hold_time": "Eiliadau lleiaf rhaid i'r gwerth aros yn y cyflwr newydd yn barhaus cyn newid (0 = amrantiad). Hidlo allan pigau mesur byr.",
+          "gradient_threshold": "Sbarduno rhybudd graddiant pan fydd y mesuriad yn codi neu'n disgyn yn gyflymach nag unedau X y funud (e.e. tymheredd sydyn neu ymchwydd pŵer)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Rhowch enw.",
+      "empty_source": "Dewiswch endid targed rhifol.",
+      "empty_thresholds": "Nodwch o leiaf un gwerth trothwy.",
+      "requires_two_thresholds": "Mae angen o leiaf ddau drothwy (arffin isaf ac uchaf) ar gyfer dulliau Ystod Tu Mewn a thu allan.",
+      "invalid_thresholds": "Rhaid i drothwyon fod yn rhifau wedi'u gwahanu gan goma neu'n ID endid dilys (e.e. 18, 24 neu mewnbwn_number.limit).",
+      "empty_labels": "Nodwch labeli cyflwr/parth."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ffurfweddu Cynorthwyydd Terfyn",
+        "description": "Addasu endid targed, rhagosodiad, modd, trothwyon, labeli, hysteresis, amser dal dadlennu, neu eicon.",
+        "data": {
+          "source_entity": "Endid Targed Rhifol",
+          "preset": "Cyfluniad Rhagosodedig",
+          "mode": "Modd Gweithredu / Ymddygiad",
+          "thresholds": "Gwerthoedd Trothwy (rhifau wedi'u gwahanu gan goma neu IDau endid)",
+          "labels": "Labeli Talaith / Parth (wedi'u gwahanu gan goma)",
+          "hysteresis": "Hysteresis / Clustogi Sŵn",
+          "hold_time": "Dal Amser / Debounce (eiliadau)",
+          "gradient_threshold": "Trothwy Rhybudd Graddiant (dewisol)",
+          "icon": "Eicon (dewisol)"
+        },
+        "data_description": {
+          "mode": "Ymddygiad gweithredu: 'Parthau Aml-Haen', 'Ystod Tu Mewn', 'Ystod Tu Allan' (gwrthdro), 'Uwchben Terfyn', neu 'Islaw Terfyn'.",
+          "thresholds": "Rhifau neu IDau endid wedi'u gwahanu gan goma (e.e. '18, 24' neu 'input_number.min_temp, 25.0').",
+          "labels": "Enwau ar gyfer pob parth neu dalaith sydd wedi'u gwahanu gan goma.",
+          "hysteresis": "BETH YW HYSTERESIS? Mae hysteresis yn atal fflapio ymlaen/diffodd yn gyflym pan fydd gwerth yn hofran i'r dde ar ffin. Enghraifft: Mae terfyn o 20°C gyda hysteresis 0.5°C yn troi YMLAEN ar 20.5°C a dim ond yn diffodd unwaith y bydd yn disgyn o dan 19.5°C.",
+          "hold_time": "Eiliadau rhaid i werth newydd aros yn sefydlog cyn newid (0 = amrantiad).",
+          "gradient_threshold": "Trothwy mewn unedau y funud i ganfod pigau cyflym neu ddiferion."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Dewiswch endid targed rhifol.",
+      "empty_thresholds": "Nodwch o leiaf un gwerth trothwy.",
+      "requires_two_thresholds": "Mae angen o leiaf ddau drothwy ar ddulliau Ystod Tu Mewn a thu allan.",
+      "invalid_thresholds": "Rhaid i drothwyon fod yn rhifau wedi'u gwahanu gan goma neu'n ID endid dilys.",
+      "empty_labels": "Nodwch labeli cyflwr/parth."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Personol (diffiniwch drothwyon a labeli isod)",
+        "inside_range": "Ystod Mewnol (Arferol rhwng 18 a 24)",
+        "outside_range": "Ystod Allanol (Rhybudd y tu allan i 18 a 24 - Gwrthdro)",
+        "above_limit": "Uwchlaw'r Terfyn (Gweithredol pan >= 25)",
+        "below_limit": "Islaw'r Terfyn (Gweithredol pan < 15)",
+        "battery": "Statws Batri (Hanfodol <20, Isel <40, Canolig <70, Da>=70)",
+        "comfort_temp": "Tymheredd Cysur (Oer <18, Cyfforddus <24, Poeth>=24)",
+        "humidity": "Lleithder (Sych <30, Optimal <60, Llaith>=60)",
+        "air_quality": "Ansawdd Aer CO2 (Da <800, Cymedrol <1200, Gwael <1800, Critigol>=1800)",
+        "power_standby": "Defnydd Pŵer (Gwrth Gefn <5, Segur <200, Actif>=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Parthau Aml-Haen (trothwyau N ➔ parthau N+1)",
+        "inside_range": "Ystod Mewnol (Gweithredol rhwng yr arffin isaf ac uchaf)",
+        "outside_range": "Ystod Allanol (Gweithredol y tu allan i'r ffin isaf ac uchaf - Gwrthdro)",
+        "above_limit": "Uwchben y Terfyn (Gweithredol pan >= trothwy)",
+        "below_limit": "Islaw'r Terfyn (Gweithredol pan < trothwy)"
+      }
+    }
+  }
+}

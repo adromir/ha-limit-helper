@@ -1,0 +1,107 @@
+{
+  "title": "Ajudante de Limite",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Ajudante de Limite"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Criar auxiliar de limite",
+        "description": "Categorize qualquer sensor numérico em zonas limite qualitativas, avalie limites simples ou duplos (dentro/fora da faixa), com limites de entidade dinâmicos, tempo de espera e histerese para eliminar jitter.",
+        "data": {
+          "name": "Nome",
+          "source_entity": "Entidade alvo numérica",
+          "preset": "Configuração predefinida",
+          "mode": "Modo operacional/comportamento",
+          "thresholds": "Valores limite (números separados por vírgula ou IDs de entidade)",
+          "labels": "Rótulos de estado/zona (separados por vírgula)",
+          "hysteresis": "Histerese/tampão de ruído",
+          "hold_time": "Tempo de espera/debounce (segundos)",
+          "gradient_threshold": "Limite de alerta de gradiente (opcional)",
+          "icon": "Ícone (opcional)"
+        },
+        "data_description": {
+          "source_entity": "Selecione um sensor numérico (por exemplo, temperatura, bateria, energia, umidade, CO2) ou auxiliar input_number.",
+          "preset": "Selecione uma predefinição rápida (por exemplo, Bateria, Temperatura de conforto, Intervalo interno/externo) ou escolha 'Personalizado'.",
+          "mode": "Comportamento operacional: 'Zonas Multi-Tier', 'Inside Range' (dentro dos limites), 'Outside Range' (o comportamento invertido: alertas fora dos limites), 'Acima do Limite' ou 'Abaixo do Limite'.",
+          "thresholds": "Números separados por vírgula ou IDs de entidade (por exemplo, '18, 24' ou 'input_number.min_temp, 22.0, sensor.max_temp') para limites dinâmicos.",
+          "labels": "Nomes para estados ativos ou zonas separados por vírgulas (por exemplo, 'dentro, fora' ou 'baixo, normal, alto, crítico').",
+          "hysteresis": "O QUE É HISTERESE? A histerese evita oscilações rápidas de ativação/desativação quando um valor paira diretamente sobre um limite. Exemplo: Um limite de 20°C com histerese de 0,5°C liga a 20,5°C e só desliga quando cai abaixo de 19,5°C, garantindo uma comutação limpa sem oscilações.",
+          "hold_time": "No mínimo em segundos, o valor deve permanecer continuamente no novo estado antes da comutação (0 = instantâneo). Filtra picos curtos de medição.",
+          "gradient_threshold": "Aciona um alerta de gradiente quando a medição aumenta ou diminui mais rápido que X unidades por minuto (por exemplo, temperatura repentina ou oscilação de energia)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Forneça um nome.",
+      "empty_source": "Selecione uma entidade de destino numérica.",
+      "empty_thresholds": "Especifique pelo menos um valor limite.",
+      "requires_two_thresholds": "Os modos Inside e Outside Range requerem pelo menos dois limites (limite inferior e superior).",
+      "invalid_thresholds": "Os limites devem ser números separados por vírgula ou IDs de entidade válidos (por exemplo, 18, 24 ou input_number.limit).",
+      "empty_labels": "Especifique os rótulos de estado/zona."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurar auxiliar de limite",
+        "description": "Ajuste a entidade alvo, predefinição, modo, limites, rótulos, histerese, tempo de espera de rejeição ou ícone.",
+        "data": {
+          "source_entity": "Entidade alvo numérica",
+          "preset": "Configuração predefinida",
+          "mode": "Modo operacional/comportamento",
+          "thresholds": "Valores limite (números separados por vírgula ou IDs de entidade)",
+          "labels": "Rótulos de estado/zona (separados por vírgula)",
+          "hysteresis": "Histerese/tampão de ruído",
+          "hold_time": "Tempo de espera/debounce (segundos)",
+          "gradient_threshold": "Limite de alerta de gradiente (opcional)",
+          "icon": "Ícone (opcional)"
+        },
+        "data_description": {
+          "mode": "Comportamento operacional: 'Zonas Multi-Tier', 'Inside Range', 'Outside Range' (invertido), 'Acima do Limite' ou 'Abaixo do Limite'.",
+          "thresholds": "Números separados por vírgula ou IDs de entidade (por exemplo, '18, 24' ou 'input_number.min_temp, 25.0').",
+          "labels": "Nomes de cada zona ou estado separados por vírgula.",
+          "hysteresis": "O QUE É HISTERESE? A histerese evita oscilações rápidas de ativação/desativação quando um valor paira diretamente sobre um limite. Exemplo: Um limite de 20°C com histerese de 0,5°C liga a 20,5°C e só desliga quando cai abaixo de 19,5°C.",
+          "hold_time": "Segundos, um novo valor deve permanecer estável antes da comutação (0 = instantâneo).",
+          "gradient_threshold": "Limite em unidades por minuto para detectar picos ou quedas rápidas."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Selecione uma entidade de destino numérica.",
+      "empty_thresholds": "Especifique pelo menos um valor limite.",
+      "requires_two_thresholds": "Os modos Inside e Outside Range requerem pelo menos dois limites.",
+      "invalid_thresholds": "Os limites devem ser números separados por vírgula ou IDs de entidade válidos.",
+      "empty_labels": "Especifique os rótulos de estado/zona."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Personalizado (defina limites e rótulos abaixo)",
+        "inside_range": "Dentro da faixa (Normal entre 18 e 24)",
+        "outside_range": "Fora da Faixa (Alerta fora de 18 e 24 - Invertido)",
+        "above_limit": "Acima do Limite (Ativo quando >= 25)",
+        "below_limit": "Abaixo do limite (ativo quando <15)",
+        "battery": "Status da bateria (crítico <20, baixo <40, médio <70, bom >=70)",
+        "comfort_temp": "Temperatura de Conforto (Frio <18, Confortável <24, Quente >=24)",
+        "humidity": "Umidade (seco <30, ideal <60, úmido >=60)",
+        "air_quality": "CO2 da qualidade do ar (Bom <800, Moderado <1200, Ruim <1800, Crítico >=1800)",
+        "power_standby": "Consumo de energia (em espera <5, inativo <200, ativo >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Zonas multicamadas (N limites ➔ N+1 zonas)",
+        "inside_range": "Dentro do intervalo (ativo entre os limites inferior e superior)",
+        "outside_range": "Fora do intervalo (ativo fora do limite inferior e superior - invertido)",
+        "above_limit": "Acima do limite (ativo quando >= limite)",
+        "below_limit": "Abaixo do limite (ativo quando < limite)"
+      }
+    }
+  }
+}

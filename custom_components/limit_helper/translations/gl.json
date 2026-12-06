@@ -1,0 +1,107 @@
+{
+  "title": "Limit Helper",
+  "entity": {
+    "sensor": {
+      "limit_helper": {
+        "name": "Limit Helper"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "title": "Crear Limit Helper",
+        "description": "Clasifica calquera sensor numérico en zonas límite cualitativas, avalía límites simples ou dobres (dentro/fóra do intervalo), con limiares de entidades dinámicas, tempo de espera e histérese para eliminar a fluctuación.",
+        "data": {
+          "name": "Nome",
+          "source_entity": "Entidade de destino numérico",
+          "preset": "Configuración preestablecida",
+          "mode": "Modo de funcionamento / Comportamento",
+          "thresholds": "Valores límite (números separados por comas ou ID de entidades)",
+          "labels": "Etiquetas de estado/zona (separadas por comas)",
+          "hysteresis": "Histérese / Buffer de ruído",
+          "hold_time": "Tempo de espera/Rebote (segundos)",
+          "gradient_threshold": "Limiar de alerta de degradado (opcional)",
+          "icon": "Icona (opcional)"
+        },
+        "data_description": {
+          "source_entity": "Selecciona un sensor numérico (por exemplo, temperatura, batería, enerxía, humidade, CO2) ou axudante de input_number.",
+          "preset": "Seleccione un preajuste rápido (por exemplo, Batería, Temperatura de confort, Rango interior/exterior) ou seleccione \"Personalizado\".",
+          "mode": "Comportamento operativo: \"Zonas de varios niveis\", \"Dentro do rango\" (dentro dos límites), \"Fóra do alcance\" (o comportamento invertido: alertas fóra dos límites), \"Por riba do límite\" ou \"Por debaixo do límite\".",
+          "thresholds": "Números separados por comas ou ID de entidade (por exemplo, \"18, 24\" ou \"input_number.min_temp, 22.0, sensor.max_temp\") para os límites dinámicos.",
+          "labels": "Nomes de estados ou zonas activos separados por comas (por exemplo, \"dentro, fóra\" ou \"baixo, normal, alto, crítico\").",
+          "hysteresis": "QUE É A HISTÉRESE? A histérese impide a activación/desactivación rápida cando un valor se sitúa directamente nun límite. Exemplo: un límite de 20 °C cunha histérese de 0,5 °C acende a 20,5 °C e só se apaga unha vez que cae por debaixo dos 19,5 °C, o que garante unha conmutación limpa sen vibrar.",
+          "hold_time": "Durante uns segundos mínimos, o valor debe permanecer continuamente no novo estado antes de cambiar (0 = instante). Filtra os picos de medición curtos.",
+          "gradient_threshold": "Activa unha alerta de gradiente cando a medición sobe ou baixa máis rápido que X unidades por minuto (por exemplo, temperatura repentina ou aumento de potencia)."
+        }
+      }
+    },
+    "error": {
+      "empty_name": "Introduce un nome.",
+      "empty_source": "Seleccione unha entidade de destino numérica.",
+      "empty_thresholds": "Especifique polo menos un valor límite.",
+      "requires_two_thresholds": "Os modos dentro e fóra do intervalo requiren polo menos dous limiares (límite inferior e superior).",
+      "invalid_thresholds": "Os limiares deben ser números separados por comas ou ID de entidade válidos (por exemplo, 18, 24 ou input_number.limit).",
+      "empty_labels": "Especifique as etiquetas de estado/zona."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurar Limit Helper",
+        "description": "Axusta a entidade de destino, o predefinido, o modo, os limiares, as etiquetas, a histérese, o tempo de retención de rebote ou a icona.",
+        "data": {
+          "source_entity": "Entidade de destino numérico",
+          "preset": "Configuración preestablecida",
+          "mode": "Modo de funcionamento / Comportamento",
+          "thresholds": "Valores límite (números separados por comas ou ID de entidades)",
+          "labels": "Etiquetas de estado/zona (separadas por comas)",
+          "hysteresis": "Histérese / Buffer de ruído",
+          "hold_time": "Tempo de espera/Rebote (segundos)",
+          "gradient_threshold": "Limiar de alerta de degradado (opcional)",
+          "icon": "Icona (opcional)"
+        },
+        "data_description": {
+          "mode": "Comportamento operativo: \"Zonas de varios niveis\", \"Dentro do intervalo\", \"Fóra do intervalo\" (invertido), \"Por riba do límite\" ou \"Por debaixo do límite\".",
+          "thresholds": "Números separados por comas ou ID de entidade (por exemplo, \"18, 24\" ou \"input_number.min_temp, 25.0\").",
+          "labels": "Nomes para cada zona ou estado separados por coma.",
+          "hysteresis": "QUE É A HISTÉRESE? A histérese impide a activación/desactivación rápida cando un valor se sitúa directamente nun límite. Exemplo: un límite de 20 °C cunha histérese de 0,5 °C acende a 20,5 °C e só se apaga cando cae por debaixo dos 19,5 °C.",
+          "hold_time": "Segundos, un novo valor debe permanecer estable antes de cambiar (0 = instante).",
+          "gradient_threshold": "Limiar en unidades por minuto para detectar picos ou caídas rápidas."
+        }
+      }
+    },
+    "error": {
+      "empty_source": "Seleccione unha entidade de destino numérica.",
+      "empty_thresholds": "Especifique polo menos un valor límite.",
+      "requires_two_thresholds": "Os modos dentro e fóra do intervalo requiren polo menos dous limiares.",
+      "invalid_thresholds": "Os limiares deben ser números separados por comas ou ID de entidade válidos.",
+      "empty_labels": "Especifique as etiquetas de estado/zona."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "custom": "Personalizado (defina limiares e etiquetas a continuación)",
+        "inside_range": "Rango interior (normal entre 18 e 24)",
+        "outside_range": "Fóra do alcance (Alerta fóra 18 e 24 - Invertida)",
+        "above_limit": "Por riba do límite (activo cando >= 25)",
+        "below_limit": "Por debaixo do límite (activo cando < 15)",
+        "battery": "Estado da batería (Crítico <20, Baixo <40, Medio <70, Bo >=70)",
+        "comfort_temp": "Temperatura de confort (fría <18, cómoda <24, quente >=24)",
+        "humidity": "Humidade (seco <30, óptimo <60, húmido >=60)",
+        "air_quality": "Calidade do aire CO2 (boa <800, moderada <1200, mala <1800, crítica >=1800)",
+        "power_standby": "Consumo de enerxía (en espera <5, inactivo <200, activo >=200)"
+      }
+    },
+    "mode": {
+      "options": {
+        "multi_zone": "Zonas de varios niveis (N limiares ➔ N+1 zonas)",
+        "inside_range": "Intervalo interior (activo entre límite inferior e superior)",
+        "outside_range": "Fóra do intervalo (límite inferior e superior activos externos - invertido)",
+        "above_limit": "Por riba do límite (activo cando >= limiar)",
+        "below_limit": "Por debaixo do límite (activo cando < limiar)"
+      }
+    }
+  }
+}
